@@ -1,0 +1,67 @@
+# Made by Hideo Kojima, for Servia
+[build]
+  publish = "."
+  command = "echo 'Static Servia Web - No build step required'"
+
+[[redirects]]
+  from = "/"
+  to = "/coming-soon/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/coming-soon"
+  to = "/coming-soon/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/app.js"
+  to = "/coming-soon/app.js"
+  status = 200
+
+[[redirects]]
+  from = "/styles.css"
+  to = "/coming-soon/styles.css"
+  status = 200
+
+[[redirects]]
+  from = "/app"
+  to = "/app/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/app/*"
+  to = "/app/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/web-app"
+  to = "/app/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/web-app/*"
+  to = "/app/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/ui-showcase"
+  to = "/ui-showcase/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/secret"
+  to = "/secret/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/secret.html"
+  to = "/secret/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate"
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"

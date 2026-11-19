@@ -1,0 +1,2442 @@
+/* Made by Hideo Kojima, for Servia */
+/* ==========================================================================
+   SERVIA WEB APPLICATION (/app/): 1:1 REPLICA OF SERVIA SHOWCASE & VIDEO2.MP4
+   100% Vanilla CSS3 • Auto Light/Dark Mode • 1:1 Mobile, 3D Orbit & Wide Modes
+   ========================================================================== */
+
+:root {
+  --servia-green-900: #093522;
+  --servia-green-800: #0D4F33;
+  --servia-green-700: #136F47;
+  --servia-green-600: #1D935E;
+  --servia-green-500: #29B373;
+  --servia-green-400: #5AD696;
+  --servia-green-100: #D7F3E4;
+  --servia-green-50: #E6F7EE;
+
+  --servia-orange-500: #F47B20;
+  --servia-orange-400: #FF9442;
+
+  --servia-bg: #F6FAF8;
+  --servia-surface: #FFFFFF;
+  --servia-text-main: #10241B;
+  --servia-text-muted: #4A665A;
+
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-sans);
+  color: var(--servia-text-main);
+  background: radial-gradient(circle at 50% 25%, #FFFFFF 0%, #EBF4F0 58%, #DCECE5 100%);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.servia-symbol-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.lockup-dark {
+  display: none;
+}
+
+html[data-theme="dark"] .lockup-light {
+  display: none;
+}
+
+html[data-theme="dark"] .lockup-dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .lockup-light {
+    display: none;
+  }
+  html:not([data-theme="light"]) .lockup-dark {
+    display: block;
+  }
+}
+
+/* =========================================================
+   1. BILAH KONTROL ATAS RINGKAS (.app-top-shellbar)
+   ========================================================= */
+.app-top-shellbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  z-index: 500;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(19, 111, 71, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  gap: 12px;
+}
+
+.shellbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.shell-brand-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.shell-logo {
+  height: 30px;
+  width: auto;
+  object-fit: contain;
+}
+
+.shell-region-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--servia-green-50);
+  border: 1px solid rgba(29, 147, 94, 0.24);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--servia-green-800);
+}
+
+.shell-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--servia-green-500);
+}
+
+.shellbar-screens {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.shellbar-screens::-webkit-scrollbar {
+  display: none;
+}
+
+.scr-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(19, 111, 71, 0.15);
+  background: #FFFFFF;
+  color: var(--servia-text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.scr-btn:hover {
+  border-color: var(--servia-green-600);
+  color: var(--servia-green-800);
+}
+
+.scr-btn.active {
+  background: var(--servia-green-700);
+  border-color: var(--servia-green-700);
+  color: #FFFFFF;
+}
+
+.shellbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.shell-action-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 123, 32, 0.35);
+  background: #FFF7ED;
+  color: #C2410C;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.shell-action-pill:hover,
+.shell-action-pill.active {
+  background: var(--servia-orange-500);
+  border-color: var(--servia-orange-500);
+  color: #FFFFFF;
+}
+
+.shell-mode-group,
+.shell-theme-group {
+  display: inline-flex;
+  background: var(--servia-green-50);
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(19, 111, 71, 0.16);
+}
+
+.mode-pill,
+.theme-pill {
+  padding: 4px 9px;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--servia-text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mode-pill.active,
+.theme-pill.active {
+  background: var(--servia-green-700);
+  color: #FFFFFF;
+}
+
+/* =========================================================
+   2. PANGGUNG APLIKASI SERVIA (1:1 MOBILE, 3D ORBIT, & WIDE)
+   ========================================================= */
+.app-stage-main {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  padding-top: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.app-ambient-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+}
+
+.orb-1 {
+  width: 440px;
+  height: 440px;
+  top: 8%;
+  left: 18%;
+  background: rgba(41, 179, 115, 0.16);
+}
+
+.orb-2 {
+  width: 380px;
+  height: 380px;
+  bottom: 8%;
+  right: 18%;
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.app-camera-perspective {
+  position: relative;
+  z-index: 2;
+  perspective: 1700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.iphone-rig {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s var(--ease-smooth);
+}
+
+/* Mode 1:1 Mobile (Default: Tegak Presisi dengan Orbit Ikon 3D di Sekelilingnya) */
+body.app-view-1to1 .iphone-rig {
+  transform: scale(0.95) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+}
+
+/* Mode 3D Orbit (Miring 3D Persis Sudut Video2.mp4) */
+body.app-view-3d .iphone-rig {
+  transform: scale(0.9) rotateX(15deg) rotateY(-20deg) rotateZ(8deg);
+}
+
+/* Mode Layar Lebar (Kanvas Lebar Responsif 860px) */
+body.app-view-wide .orbit-layer,
+body.app-view-wide .chassis-layer,
+body.app-view-wide .chassis-backplate {
+  display: none !important;
+}
+
+body.app-view-wide .iphone-chassis {
+  width: min(860px, 94vw);
+  height: min(780px, calc(100vh - 78px));
+  border-radius: 32px;
+  padding: 6px;
+}
+
+body.app-view-wide .iphone-bezel {
+  border-radius: 27px;
+}
+
+body.app-view-wide .iphone-screen {
+  border-radius: 24px;
+}
+
+body.app-view-wide .ios-statusbar {
+  border-radius: 24px 24px 0 0;
+}
+
+body.app-view-wide .app-bottom-nav {
+  border-radius: 0 0 24px 24px;
+}
+
+body.app-view-wide .service-cards-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+body.app-view-wide .popout-stage-layer {
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+/* =========================================================
+   3. LAPISAN ORBIT & 4 IKON LAYANAN 3D MELAYANG
+   ========================================================= */
+.orbit-layer {
+  position: absolute;
+  inset: -40px -135px;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transition: opacity 0.45s var(--ease-smooth);
+}
+
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1.6px solid rgba(56, 189, 248, 0.42);
+  box-shadow: 0 0 16px rgba(41, 179, 115, 0.2);
+  transform: translate(-50%, -50%) rotate(-10deg) translateZ(-35px);
+}
+
+.orbit-ring-outer {
+  width: 600px;
+  height: 250px;
+}
+
+.orbit-ring-inner {
+  width: 470px;
+  height: 190px;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.floating-3d-tile {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  transform-style: preserve-3d;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: floatOrbitTile 4.2s infinite ease-in-out;
+}
+
+.tile-3d-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid #FFFFFF;
+  box-shadow:
+    -5px 8px 0 #CBD5E1,
+    0 16px 30px rgba(15, 23, 42, 0.16);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.floating-3d-tile:hover .tile-3d-card {
+  transform: scale(1.08);
+}
+
+.tile-pos-tl {
+  top: 14%;
+  left: -18px;
+  transform: translateZ(35px) rotateY(14deg);
+  animation-delay: 0s;
+}
+
+.tile-pos-bl {
+  bottom: 18%;
+  left: -28px;
+  transform: translateZ(55px) rotateY(18deg);
+  animation-delay: -1.1s;
+}
+
+.tile-pos-tr {
+  top: 12%;
+  right: -18px;
+  transform: translateZ(25px) rotateY(-12deg);
+  animation-delay: -2.2s;
+}
+
+.tile-pos-br {
+  bottom: 20%;
+  right: -24px;
+  transform: translateZ(65px) rotateY(-14deg);
+  animation-delay: -3.1s;
+}
+
+@keyframes floatOrbitTile {
+  0%, 100% { margin-top: 0px; }
+  50% { margin-top: -12px; }
+}
+
+/* =========================================================
+   4. BODI TITANIUM IPHONE & LAYAR APLIKASI SERVIA (1:1)
+   ========================================================= */
+.iphone-chassis {
+  position: relative;
+  width: 390px;
+  height: min(760px, calc(100vh - 74px));
+  border-radius: 52px;
+  transform-style: preserve-3d;
+  background: linear-gradient(145deg, #475569 0%, #1E293B 50%, #0F172A 100%);
+  padding: 10px;
+  box-shadow:
+    -16px 24px 48px rgba(15, 23, 42, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+  transition: width 0.35s var(--ease-smooth), height 0.35s var(--ease-smooth), border-radius 0.35s ease;
+}
+
+.chassis-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 52px;
+  pointer-events: none;
+}
+
+.chassis-plate-1 { background: #334155; transform: translateZ(-4px); }
+.chassis-plate-2 { background: #1E293B; transform: translateZ(-8px); }
+.chassis-plate-3 { background: #0F172A; transform: translateZ(-12px); }
+
+.chassis-backplate {
+  position: absolute;
+  inset: 0;
+  border-radius: 52px;
+  background: linear-gradient(135deg, #334155, #0F172A);
+  transform: translateZ(-16px);
+}
+
+.iphone-bezel {
+  width: 100%;
+  height: 100%;
+  border-radius: 44px;
+  background: #090D11;
+  padding: 3px;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.iphone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 41px;
+  background: var(--servia-bg);
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+
+/* =========================================================
+   5. STATUS BAR & DYNAMIC ISLAND
+   ========================================================= */
+.ios-statusbar {
+  position: relative;
+  z-index: 40;
+  height: 42px;
+  padding: 9px 20px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--servia-green-600);
+  color: #FFFFFF;
+  border-radius: 41px 41px 0 0;
+  flex-shrink: 0;
+}
+
+.ios-clock {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  width: 50px;
+}
+
+.dynamic-island {
+  width: 102px;
+  height: 25px;
+  border-radius: 999px;
+  background: #050709;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: 10px;
+  gap: 7px;
+  box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.16);
+}
+
+.di-sensor {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #111827;
+}
+
+.di-camera {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #38BDF8 0%, #1E3A8A 55%, #090D11 100%);
+}
+
+.ios-status-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 58px;
+  justify-content: flex-end;
+}
+
+/* =========================================================
+   6. CONTAINER 7 LAYAR APLIKASI SERVIA (1:1 DENGAN SHOWCASE)
+   ========================================================= */
+.app-views-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+}
+
+.app-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(18px);
+  transition: opacity 0.28s var(--ease-smooth), transform 0.32s var(--ease-smooth);
+  background: var(--servia-bg);
+}
+
+.app-screen.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+/* Header Hijau Zamrud Beranda & Layar 2 */
+.app-emerald-header {
+  background: linear-gradient(180deg, var(--servia-green-600) 0%, var(--servia-green-700) 100%);
+  color: #FFFFFF;
+  padding: 4px 14px 12px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  box-shadow: 0 6px 16px rgba(13, 79, 51, 0.16);
+  flex-shrink: 0;
+}
+
+.app-header-toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.app-brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-header-logo-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #FFFFFF;
+  padding: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.app-wordmark {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.app-loc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+  margin-top: 2px;
+  transition: background-color 0.15s;
+}
+
+.app-loc-pill:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.app-header-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hdr-icon-btn {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.hdr-badge-red {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 17px;
+  height: 17px;
+  padding-inline: 4px;
+  border-radius: 999px;
+  background: #EF4444;
+  color: #FFFFFF;
+  font-size: 0.6rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #FFFFFF;
+}
+
+.app-search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 999px;
+  padding: 7px 12px;
+  box-shadow: 0 4px 12px rgba(9, 53, 34, 0.1);
+}
+
+.search-svg {
+  flex-shrink: 0;
+  margin-right: 7px;
+}
+
+.app-search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--servia-text-main);
+  outline: none;
+}
+
+.app-scroll-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px 16px;
+  scrollbar-width: none;
+}
+
+.app-scroll-body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Filter Cepat Beranda */
+.quick-filter-row {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+
+.quick-filter-row::-webkit-scrollbar {
+  display: none;
+}
+
+.qf-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(19, 111, 71, 0.2);
+  background: #FFFFFF;
+  color: var(--servia-text-muted);
+  font-size: 0.66rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qf-chip.active {
+  background: var(--servia-green-800);
+  color: #FFFFFF;
+  border-color: var(--servia-green-800);
+}
+
+/* Dua Kartu Banner Utama Berdampingan */
+.dual-hero-banners {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.banner-card {
+  position: relative;
+  border-radius: 14px;
+  padding: 9px 8px;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  cursor: pointer;
+  min-height: 88px;
+  box-shadow: 0 4px 12px rgba(19, 111, 71, 0.14);
+}
+
+.banner-left {
+  background: linear-gradient(135deg, #29B373 0%, #136F47 100%);
+}
+
+.banner-right {
+  background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 50%, #A7F3D0 100%);
+  color: var(--servia-green-900);
+  border: 1px solid rgba(19, 111, 71, 0.18);
+}
+
+.banner-text-col {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.banner-micro {
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.banner-heading {
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 3px;
+}
+
+.banner-cta-pill {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--servia-green-900);
+  color: #FFFFFF;
+  font-size: 0.58rem;
+  font-weight: 800;
+}
+
+.banner-micro-teal {
+  font-size: 0.52rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: #0284C7;
+  padding: 2px 5px;
+  border-radius: 4px;
+  align-self: flex-start;
+  white-space: nowrap;
+}
+
+.banner-sub-label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: var(--servia-text-muted);
+}
+
+.banner-balance {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--servia-green-900);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.banner-art-col {
+  width: 46px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+/* Grid 8 Ikon Kategori (4x2) */
+.category-grid-8 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px 4px;
+  background: #FFFFFF;
+  padding: 12px 8px;
+  border-radius: 16px;
+  border: 1px solid rgba(19, 111, 71, 0.1);
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(9, 53, 34, 0.04);
+}
+
+.cat-tile {
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.cat-icon-box {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.cat-tile:hover .cat-icon-box {
+  transform: scale(1.08);
+}
+
+.cat-badge-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #EF4444;
+  color: #FFFFFF;
+  font-size: 0.58rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #FFFFFF;
+}
+
+.cat-name {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--servia-text-main);
+  text-align: center;
+  line-height: 1.15;
+}
+
+/* Seksi Daftar Layanan di Beranda */
+.section-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+
+.app-sec-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--servia-green-900);
+}
+
+.app-see-all {
+  border: none;
+  background: transparent;
+  color: var(--servia-green-600);
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.service-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.srv-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(19, 111, 71, 0.14);
+  border-radius: 13px;
+  padding: 9px 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.srv-card:hover {
+  border-color: var(--servia-green-600);
+  transform: translateY(-1px);
+}
+
+.srv-card.is-hidden-mode {
+  display: none;
+}
+
+.srv-card-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.srv-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bg-green-tint { background: var(--servia-green-100); }
+.bg-indigo-tint { background: #E0E7FF; }
+.bg-sky-tint { background: #E0F2FE; }
+.bg-pink-tint { background: #FCE7F3; }
+
+.srv-info {
+  flex: 1;
+}
+
+.srv-badges-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 2px;
+}
+
+.srv-verified-pill {
+  font-size: 0.55rem;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--servia-green-100);
+  color: var(--servia-green-800);
+}
+
+.pill-indigo { background: #E0E7FF; color: #3730A3; }
+.pill-sky { background: #E0F2FE; color: #0369A1; }
+.pill-pink { background: #FCE7F3; color: #BE185D; }
+
+.srv-time-pill {
+  font-size: 0.55rem;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--servia-bg);
+  color: var(--servia-text-muted);
+}
+
+.srv-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--servia-text-main);
+  line-height: 1.25;
+  margin-bottom: 2px;
+}
+
+.srv-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.66rem;
+}
+
+.srv-price {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: var(--servia-green-800);
+}
+
+.srv-dot {
+  color: var(--servia-text-muted);
+}
+
+.srv-rating {
+  font-weight: 700;
+  color: #D97706;
+}
+
+/* =========================================================
+   7. LAYAR 2: SERVIA TERVERIFIKASI & CENTANG HIJAU BESAR
+   ========================================================= */
+.verified-header-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.verified-hdr-logo-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #FFFFFF;
+  padding: 2.5px;
+}
+
+.verified-hdr-sub {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.verified-hdr-title {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.verified-brand-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(19, 111, 71, 0.18);
+  border-radius: 13px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 12px rgba(9, 53, 34, 0.05);
+}
+
+.vb-logo-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--servia-green-50);
+  border: 1px solid rgba(19, 111, 71, 0.15);
+  padding: 2.5px;
+}
+
+.vb-text {
+  flex: 1;
+}
+
+.vb-eyebrow {
+  display: block;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: var(--servia-text-muted);
+}
+
+.vb-text strong {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--servia-green-900);
+}
+
+.vb-btn {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(19, 111, 71, 0.25);
+  background: var(--servia-green-50);
+  color: var(--servia-green-800);
+  font-size: 0.62rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.verified-grid-8 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px 4px;
+  background: #FFFFFF;
+  padding: 12px 8px;
+  border-radius: 16px;
+  border: 1px solid rgba(19, 111, 71, 0.12);
+  margin-bottom: 12px;
+}
+
+.v-tile {
+  position: relative;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.v-tile-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-sky-soft { background: #E0F2FE; }
+.bg-red-soft { background: #FFE4E6; }
+.bg-orange-soft { background: #FFF4E6; }
+.bg-emerald-soft { background: var(--servia-green-100); }
+
+.v-tile-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--servia-text-main);
+  text-align: center;
+}
+
+.ribbon-baru {
+  position: absolute;
+  top: -3px;
+  left: 2px;
+  background: #EF4444;
+  color: #FFFFFF;
+  font-size: 0.5rem;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 3px;
+  z-index: 3;
+}
+
+.big-check-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--servia-green-100);
+  border: 2px solid var(--servia-green-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(41, 179, 115, 0.25);
+  animation: checkBounceIn 0.65s var(--ease-spring);
+}
+
+@keyframes checkBounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  60% { transform: scale(1.22); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.verified-bottom-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.trio-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid rgba(19, 111, 71, 0.14);
+  border-radius: 12px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.trio-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.trio-card strong {
+  font-size: 0.66rem;
+  color: var(--servia-green-900);
+}
+
+.trio-card span {
+  font-size: 0.58rem;
+  color: var(--servia-text-muted);
+}
+
+/* =========================================================
+   8. LAYAR 3, 4, 5, 6, 7 (SUBSCREENS)
+   ========================================================= */
+.subscreen-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  background: var(--servia-green-800);
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.sub-back-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sub-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.sub-subtitle {
+  display: block;
+  font-size: 0.62rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.slhs-pill {
+  margin-left: auto;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--servia-green-500);
+  color: #FFFFFF;
+  font-size: 0.58rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.pill-orange {
+  background: var(--servia-orange-500);
+}
+
+.app-module-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(19, 111, 71, 0.14);
+  border-radius: 13px;
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+.highlight-border {
+  border: 1.5px solid var(--servia-green-600);
+}
+
+.module-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--servia-green-900);
+  margin-bottom: 5px;
+}
+
+.app-select {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid rgba(19, 111, 71, 0.25);
+  background: var(--servia-bg);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--servia-text-main);
+}
+
+.module-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 0.74rem;
+  color: var(--servia-green-900);
+}
+
+.cutoff-tag {
+  font-size: 0.58rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(244, 123, 32, 0.15);
+  color: #B44D04;
+}
+
+.module-helper {
+  font-size: 0.64rem;
+  color: var(--servia-text-muted);
+  margin-bottom: 6px;
+}
+
+.h1-days-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.h1-day-btn {
+  padding: 5px 3px;
+  border-radius: 8px;
+  border: 1.5px solid var(--servia-green-600);
+  background: var(--servia-green-50);
+  color: var(--servia-green-900);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.h1-day-btn.paused {
+  background: rgba(244, 123, 32, 0.14);
+  border-color: var(--servia-orange-500);
+  color: #B44D04;
+}
+
+.h1-d-name {
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.h1-d-state {
+  font-size: 0.54rem;
+  font-weight: 700;
+}
+
+.h1-info-box {
+  background: var(--servia-green-50);
+  border-left: 3px solid var(--servia-green-600);
+  padding: 7px 9px;
+  border-radius: 7px;
+  font-size: 0.66rem;
+  color: var(--servia-green-900);
+  line-height: 1.38;
+}
+
+.menu-5days-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.menu-day-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 7px;
+  border-radius: 7px;
+  background: var(--servia-bg);
+}
+
+.m-day {
+  width: 44px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: var(--servia-green-800);
+  flex-shrink: 0;
+}
+
+.m-dish strong {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--servia-text-main);
+}
+
+.m-dish span {
+  font-size: 0.58rem;
+  color: var(--servia-text-muted);
+}
+
+.pricing-summary-card .price-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  margin-bottom: 4px;
+  color: var(--servia-text-muted);
+}
+
+.pricing-summary-card .price-free strong {
+  color: var(--servia-green-700);
+}
+
+.pricing-summary-card .price-total {
+  padding-top: 5px;
+  border-top: 1px dashed rgba(19, 111, 71, 0.25);
+  font-size: 0.76rem;
+  color: var(--servia-green-900);
+  margin-bottom: 8px;
+}
+
+.btn-app-primary {
+  width: 100%;
+  padding: 9px;
+  border-radius: 999px;
+  border: none;
+  background: var(--servia-green-600);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.btn-app-primary:hover {
+  background: var(--servia-green-700);
+}
+
+/* Layar 4: Mentor & Smart Escrow */
+.mentor-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 7px;
+}
+
+.mentor-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--servia-green-800);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mentor-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--servia-green-900);
+}
+
+.mentor-role {
+  font-size: 0.64rem;
+  color: var(--servia-text-muted);
+}
+
+.mentor-badges-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 7px;
+}
+
+.m-cred-badge {
+  font-size: 0.56rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--servia-green-100);
+  color: var(--servia-green-800);
+}
+
+.m-cred-warn {
+  background: rgba(244, 123, 32, 0.15);
+  color: #B44D04;
+}
+
+.mentor-bio {
+  font-size: 0.66rem;
+  color: var(--servia-text-muted);
+  line-height: 1.38;
+}
+
+.module-price-highlight {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--servia-orange-500);
+}
+
+.mentor-scope-list {
+  padding-left: 14px;
+  font-size: 0.66rem;
+  color: var(--servia-text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.escrow-progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--servia-green-100);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 7px 0;
+}
+
+.escrow-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--servia-green-600), var(--servia-orange-500));
+  transition: width 0.35s var(--ease-smooth);
+}
+
+.escrow-interactive-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+
+.esc-stage-btn {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(19, 111, 71, 0.16);
+  background: var(--servia-bg);
+  cursor: pointer;
+}
+
+.esc-stage-btn.completed {
+  background: var(--servia-green-50);
+  border-color: var(--servia-green-500);
+}
+
+.esc-stage-btn.active {
+  background: #FFFFFF;
+  border: 1.5px solid var(--servia-orange-500);
+}
+
+.esc-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--servia-green-800);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.esc-stage-btn.active .esc-num {
+  background: var(--servia-orange-500);
+}
+
+.esc-text strong {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--servia-text-main);
+}
+
+.esc-text span {
+  font-size: 0.58rem;
+  color: var(--servia-text-muted);
+}
+
+/* Layar 5: AI Concierge Chatbot */
+.ai-header {
+  background: var(--servia-green-900);
+}
+
+.ai-hdr-logo-box {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #FFFFFF;
+  padding: 2px;
+}
+
+.ai-chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-bubble {
+  max-width: 88%;
+  padding: 8px 10px;
+  border-radius: 13px;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.chat-ai {
+  align-self: flex-start;
+  background: #FFFFFF;
+  border: 1px solid rgba(19, 111, 71, 0.16);
+  color: var(--servia-text-main);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-user {
+  align-self: flex-end;
+  background: var(--servia-green-700);
+  color: #FFFFFF;
+  border-bottom-right-radius: 4px;
+}
+
+.ai-rec-card {
+  margin-top: 6px;
+  background: var(--servia-green-50);
+  border: 1px solid var(--servia-green-500);
+  border-radius: 9px;
+  padding: 7px 9px;
+}
+
+.ai-rec-card strong {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--servia-green-900);
+}
+
+.ai-rec-card span {
+  display: block;
+  font-size: 0.62rem;
+  color: var(--servia-text-muted);
+  margin-bottom: 5px;
+}
+
+.ai-rec-btn {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: none;
+  background: var(--servia-green-700);
+  color: #FFFFFF;
+  font-size: 0.62rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ai-quick-prompts {
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(230, 247, 238, 0.6);
+  border-top: 1px solid rgba(19, 111, 71, 0.12);
+}
+
+.ai-prompt-chip {
+  text-align: left;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(19, 111, 71, 0.22);
+  background: #FFFFFF;
+  color: var(--servia-green-900);
+  font-size: 0.62rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ai-prompt-chip:hover {
+  background: var(--servia-green-100);
+}
+
+.ai-input-bar {
+  display: flex;
+  gap: 5px;
+  padding: 7px 10px;
+  background: #FFFFFF;
+  border-top: 1px solid rgba(19, 111, 71, 0.14);
+}
+
+.ai-text-input {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(19, 111, 71, 0.24);
+  background: var(--servia-bg);
+  font-size: 0.7rem;
+  outline: none;
+}
+
+.ai-send-btn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: none;
+  background: var(--servia-orange-500);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Layar 6: Peta Rute Kurir, POD & Helpdesk */
+.map-svg-box {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 7px;
+}
+
+.map-svg-box svg {
+  width: 100%;
+  display: block;
+}
+
+.map-floating-pills {
+  position: absolute;
+  inset: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.map-pill {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.56rem;
+  font-weight: 800;
+  color: var(--servia-green-900);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.map-pill-dest {
+  align-self: flex-end;
+  background: var(--servia-green-800);
+  color: #FFFFFF;
+}
+
+.courier-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.courier-status-row strong {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--servia-green-900);
+}
+
+.courier-status-row span {
+  font-size: 0.58rem;
+  color: var(--servia-text-muted);
+}
+
+.trust-score-pill {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--servia-green-100);
+  color: var(--servia-green-800) !important;
+  font-family: var(--font-mono);
+  font-size: 0.6rem !important;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.pod-visual-wrap {
+  width: 100%;
+  height: 102px;
+  border-radius: 9px;
+  overflow: hidden;
+  margin: 5px 0;
+}
+
+.pod-caption strong {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--servia-green-900);
+}
+
+.pod-caption p {
+  font-size: 0.62rem;
+  color: var(--servia-text-muted);
+  line-height: 1.36;
+}
+
+.helpdesk-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+
+.helpdesk-row strong {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--servia-green-900);
+}
+
+.helpdesk-row p {
+  font-size: 0.6rem;
+  color: var(--servia-text-muted);
+}
+
+.btn-helpdesk {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: none;
+  background: var(--servia-orange-500);
+  color: #FFFFFF;
+  font-size: 0.62rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* =========================================================
+   9. KARTU LAYANAN POP-OUT 3D & OVERLAY CENTANG HIJAU
+   ========================================================= */
+.popout-stage-layer {
+  position: absolute;
+  top: 220px;
+  left: 14px;
+  right: 14px;
+  z-index: 60;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.92);
+  transition: transform 0.55s var(--ease-spring), opacity 0.4s var(--ease-smooth);
+}
+
+.popout-stage-layer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(16px, -12px, 78px) scale(1.02);
+}
+
+.popout-glass-backing {
+  position: absolute;
+  inset: -12px -8px 12px 8px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  transform: translateZ(-26px);
+  box-shadow: -10px 16px 30px rgba(9, 53, 34, 0.16);
+}
+
+.popout-card-3d {
+  position: relative;
+  background: #FFFFFF;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid #FFFFFF;
+  box-shadow:
+    -14px 22px 40px rgba(9, 53, 34, 0.26),
+    0 5px 14px rgba(9, 53, 34, 0.1);
+}
+
+.popout-card-header {
+  background: linear-gradient(135deg, var(--servia-green-600) 0%, var(--servia-green-500) 100%);
+  color: #FFFFFF;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.popout-badge {
+  display: inline-block;
+  font-size: 0.58rem;
+  font-weight: 800;
+  background: rgba(9, 53, 34, 0.28);
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-bottom: 3px;
+}
+
+.popout-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.popout-price {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #E6F7EE;
+}
+
+.popout-hdr-art {
+  width: 62px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.popout-card-body {
+  padding: 12px 14px 14px;
+}
+
+.popout-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.popout-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.popout-line-main {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--servia-text-main);
+}
+
+.popout-line-sub {
+  font-size: 0.62rem;
+  color: var(--servia-text-muted);
+}
+
+.popout-select-pill {
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(19, 111, 71, 0.25);
+  background: var(--servia-green-50);
+  color: var(--servia-green-700);
+  font-size: 0.64rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.popout-slider-wrap {
+  margin-bottom: 12px;
+}
+
+.popout-slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.66rem;
+  color: var(--servia-text-muted);
+  margin-bottom: 5px;
+}
+
+.popout-slider-labels strong {
+  color: var(--servia-green-900);
+}
+
+.popout-range-slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--servia-green-100);
+  outline: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.popout-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--servia-green-600);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(19, 111, 71, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s var(--ease-spring);
+}
+
+.popout-range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+.popout-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.popout-btn-outline {
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1.6px solid var(--servia-green-500);
+  background: #FFFFFF;
+  color: var(--servia-green-700);
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.popout-btn-solid {
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: none;
+  background: var(--servia-green-500);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 12px rgba(41, 179, 115, 0.35);
+}
+
+.floating-check-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateZ(90px) scale(0.75);
+  transition: opacity 0.3s var(--ease-smooth), transform 0.45s var(--ease-spring);
+}
+
+.floating-check-overlay.is-visible {
+  opacity: 1;
+  transform: translateZ(90px) scale(1);
+}
+
+.floating-check-card {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border: 2px solid var(--servia-green-500);
+  border-radius: 22px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+  box-shadow: 0 18px 40px rgba(9, 53, 34, 0.28);
+}
+
+.floating-check-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--servia-green-500), var(--servia-green-700));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 3px;
+}
+
+.floating-check-card strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--servia-green-900);
+}
+
+.floating-check-card span {
+  font-size: 0.7rem;
+  color: var(--servia-text-muted);
+}
+
+/* =========================================================
+   10. BILAH NAVIGASI BAWAH (BOTTOM NAVIGATION BAR 5 MENU)
+   ========================================================= */
+.app-bottom-nav {
+  position: relative;
+  z-index: 40;
+  height: 58px;
+  background: #FFFFFF;
+  border-top: 1px solid rgba(19, 111, 71, 0.12);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  padding-inline: 4px;
+  padding-bottom: 5px;
+  border-radius: 0 0 41px 41px;
+  flex-shrink: 0;
+}
+
+.bnav-item {
+  border: none;
+  background: transparent;
+  color: var(--servia-text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.bnav-item.active {
+  color: var(--servia-green-700);
+}
+
+.bnav-center-ai {
+  position: relative;
+  margin-top: -16px;
+}
+
+.bnav-ai-orb {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--servia-green-800), var(--servia-green-500));
+  padding: 5px;
+  box-shadow: 0 5px 12px rgba(19, 111, 71, 0.35);
+  border: 2.5px solid #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bnav-ai-logo-box {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #FFFFFF;
+  padding: 1.5px;
+}
+
+.ios-home-indicator {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(16, 36, 27, 0.24);
+  z-index: 45;
+  pointer-events: none;
+}
+
+/* =========================================================
+   11. DARK MODE ADAPTATIONS
+   ========================================================= */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  --servia-surface: #0D1F17;
+  --servia-bg: #07130E;
+  --servia-text-main: #ECFDF5;
+  --servia-text-muted: #94B8A7;
+  --servia-green-50: #0E261C;
+  --servia-green-100: #123326;
+  background: radial-gradient(circle at 50% 30%, #0F291E 0%, #07130E 100%);
+  color: #ECFDF5;
+}
+
+html[data-theme="dark"] .app-top-shellbar {
+  background: rgba(9, 25, 18, 0.92);
+  border-bottom-color: rgba(90, 214, 150, 0.16);
+}
+
+html[data-theme="dark"] .scr-btn {
+  background: #0E261C;
+  border-color: rgba(90, 214, 150, 0.18);
+  color: #94B8A7;
+}
+
+html[data-theme="dark"] .scr-btn.active {
+  background: var(--servia-green-700);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .app-scroll-body,
+html[data-theme="dark"] .app-screen {
+  background: #07130E;
+  color: #ECFDF5;
+}
+
+html[data-theme="dark"] .category-grid-8,
+html[data-theme="dark"] .srv-card,
+html[data-theme="dark"] .verified-brand-banner,
+html[data-theme="dark"] .verified-grid-8,
+html[data-theme="dark"] .trio-card,
+html[data-theme="dark"] .app-module-card,
+html[data-theme="dark"] .chat-ai,
+html[data-theme="dark"] .ai-input-bar,
+html[data-theme="dark"] .popout-card-3d,
+html[data-theme="dark"] .floating-check-card {
+  background: #0D1F17;
+  border-color: rgba(90, 214, 150, 0.18);
+  color: #ECFDF5;
+}
+
+html[data-theme="dark"] .app-sec-title,
+html[data-theme="dark"] .srv-title,
+html[data-theme="dark"] .vb-text strong,
+html[data-theme="dark"] .trio-card strong,
+html[data-theme="dark"] .module-label,
+html[data-theme="dark"] .module-head-row,
+html[data-theme="dark"] .mentor-name,
+html[data-theme="dark"] .courier-status-row strong,
+html[data-theme="dark"] .pod-caption strong,
+html[data-theme="dark"] .helpdesk-row strong,
+html[data-theme="dark"] .floating-check-card strong,
+html[data-theme="dark"] .popout-slider-labels strong {
+  color: #ECFDF5;
+}
+
+html[data-theme="dark"] .srv-price,
+html[data-theme="dark"] .pricing-summary-card .price-total {
+  color: #5AD696;
+}
+
+html[data-theme="dark"] .srv-verified-pill:not(.pill-indigo):not(.pill-sky):not(.pill-pink) {
+  background: rgba(41, 179, 115, 0.22);
+  color: #6EE7B7;
+}
+
+html[data-theme="dark"] .bg-green-tint {
+  background: rgba(41, 179, 115, 0.2);
+}
+
+html[data-theme="dark"] .bg-green-tint svg {
+  stroke: #6EE7B7;
+}
+
+html[data-theme="dark"] .qf-chip {
+  background: #0D1F17;
+  border-color: rgba(90, 214, 150, 0.2);
+  color: #94B8A7;
+}
+
+html[data-theme="dark"] .qf-chip.active {
+  background: var(--servia-green-600);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .app-bottom-nav {
+  background: #0D1F17;
+  border-top-color: rgba(90, 214, 150, 0.16);
+}
+
+html[data-theme="dark"] .bnav-item {
+  color: #94B8A7;
+}
+
+html[data-theme="dark"] .bnav-item.active {
+  color: var(--servia-green-400);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]),
+  html:not([data-theme="light"]) body {
+    --servia-surface: #0D1F17;
+    --servia-bg: #07130E;
+    --servia-text-main: #ECFDF5;
+    --servia-text-muted: #94B8A7;
+    --servia-green-50: #0E261C;
+    --servia-green-100: #123326;
+    background: radial-gradient(circle at 50% 30%, #0F291E 0%, #07130E 100%);
+    color: #ECFDF5;
+  }
+
+  html:not([data-theme="light"]) .app-top-shellbar {
+    background: rgba(9, 25, 18, 0.92);
+    border-bottom-color: rgba(90, 214, 150, 0.16);
+  }
+
+  html:not([data-theme="light"]) .scr-btn {
+    background: #0E261C;
+    border-color: rgba(90, 214, 150, 0.18);
+    color: #94B8A7;
+  }
+
+  html:not([data-theme="light"]) .scr-btn.active {
+    background: var(--servia-green-700);
+    color: #FFFFFF;
+  }
+
+  html:not([data-theme="light"]) .app-scroll-body,
+  html:not([data-theme="light"]) .app-screen {
+    background: #07130E;
+    color: #ECFDF5;
+  }
+
+  html:not([data-theme="light"]) .category-grid-8,
+  html:not([data-theme="light"]) .srv-card,
+  html:not([data-theme="light"]) .verified-brand-banner,
+  html:not([data-theme="light"]) .verified-grid-8,
+  html:not([data-theme="light"]) .trio-card,
+  html:not([data-theme="light"]) .app-module-card,
+  html:not([data-theme="light"]) .chat-ai,
+  html:not([data-theme="light"]) .ai-input-bar,
+  html:not([data-theme="light"]) .popout-card-3d,
+  html:not([data-theme="light"]) .floating-check-card {
+    background: #0D1F17;
+    border-color: rgba(90, 214, 150, 0.18);
+    color: #ECFDF5;
+  }
+
+  html:not([data-theme="light"]) .app-sec-title,
+  html:not([data-theme="light"]) .srv-title,
+  html:not([data-theme="light"]) .vb-text strong,
+  html:not([data-theme="light"]) .trio-card strong,
+  html:not([data-theme="light"]) .module-label,
+  html:not([data-theme="light"]) .module-head-row,
+  html:not([data-theme="light"]) .mentor-name,
+  html:not([data-theme="light"]) .courier-status-row strong,
+  html:not([data-theme="light"]) .pod-caption strong,
+  html:not([data-theme="light"]) .helpdesk-row strong,
+  html:not([data-theme="light"]) .floating-check-card strong,
+  html:not([data-theme="light"]) .popout-slider-labels strong {
+    color: #ECFDF5;
+  }
+
+  html:not([data-theme="light"]) .srv-price,
+  html:not([data-theme="light"]) .pricing-summary-card .price-total {
+    color: #5AD696;
+  }
+
+  html:not([data-theme="light"]) .qf-chip {
+    background: #0D1F17;
+    border-color: rgba(90, 214, 150, 0.2);
+    color: #94B8A7;
+  }
+
+  html:not([data-theme="light"]) .qf-chip.active {
+    background: var(--servia-green-600);
+    color: #FFFFFF;
+  }
+
+  html:not([data-theme="light"]) .app-bottom-nav {
+    background: #0D1F17;
+    border-top-color: rgba(90, 214, 150, 0.16);
+  }
+
+  html:not([data-theme="light"]) .bnav-item {
+    color: #94B8A7;
+  }
+
+  html:not([data-theme="light"]) .bnav-item.active {
+    color: var(--servia-green-400);
+  }
+}
+
+/* =========================================================
+   12. RESPONSIVE MOBILE NATIVE VIEWPORT (<= 640px)
+   ========================================================= */
+@media (max-width: 960px) {
+  .shell-region-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-top-shellbar {
+    display: none;
+  }
+
+  .app-stage-main {
+    padding-top: 0;
+  }
+
+  .orbit-layer,
+  .chassis-layer,
+  .chassis-backplate {
+    display: none !important;
+  }
+
+  .iphone-rig {
+    transform: none !important;
+    width: 100vw;
+    height: 100dvh;
+  }
+
+  .iphone-chassis,
+  .iphone-bezel,
+  .iphone-screen {
+    width: 100vw !important;
+    height: 100dvh !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .ios-statusbar,
+  .app-bottom-nav {
+    border-radius: 0 !important;
+  }
+}

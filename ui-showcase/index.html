@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<!-- Made by Hideo Kojima, for Servia -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servia Mobile: Aplikasi Layanan Harian Karawang</title>
+  <meta name="description" content="Antarmuka aplikasi mobile Servia untuk pemesanan katering terjadwal, mentoring akademik, jasa panggilan, dan pelacakan pesanan di Karawang.">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="ccbot" content="nofollow, noindex">
+  <meta name="gptbot" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/ui-showcase/styles.css" onerror="this.onerror=null;this.href='styles.css';">
+</head>
+<body class="stage-bg-studio viewport-mode-3d">
+
+  <!-- PANEL KONTROL STUDIO MENGAMBANG (SEMBUNYIKAN / MUNCULKAN DENGAN TOMBOL KEYBOARD 'H') -->
+  <aside id="studio-dock" class="studio-dock" aria-label="Panel Kontrol Studio Editor Video">
+    <div class="dock-header">
+      <div class="dock-brand">
+        <div class="dock-logo-box">
+          <img src="/logo.png" alt="Logo Servia" class="servia-symbol-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo.png';}">
+        </div>
+        <div>
+          <strong class="dock-title">Servia Studio</strong>
+          <span class="dock-sub">Pintasan: <kbd>H</kbd></span>
+        </div>
+      </div>
+      <div class="dock-header-btns">
+        <button type="button" id="dock-theme-toggle-btn" class="dock-theme-btn" title="Ganti Tema (Otomatis / Terang / Gelap)" aria-label="Ganti Tema Tampilan">
+          <svg class="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="theme-icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" id="toggle-dock-btn" class="dock-collapse-btn" title="Sembunyikan Panel (Pintasan: H)" aria-label="Sembunyikan Panel Studio">✕</button>
+      </div>
+    </div>
+
+    <div class="dock-body">
+      <!-- PEMILIH TEMA TAMPILAN (AUTO / TERANG / GELAP) -->
+      <div class="dock-section">
+        <span class="dock-label">Tema Tampilan</span>
+        <div class="dock-segmented" id="theme-segmented" role="group" aria-label="Pilih Tema Tampilan">
+          <button type="button" class="seg-btn active" data-theme-set="auto">Otomatis</button>
+          <button type="button" class="seg-btn" data-theme-set="light">Terang</button>
+          <button type="button" class="seg-btn" data-theme-set="dark">Gelap</button>
+        </div>
+      </div>
+
+      <!-- 1. TOMBOL SUTRADARA OTOMATIS & ADEGAN CEPAT -->
+      <div class="dock-section">
+        <span class="dock-label">Sutradara Koreografi Otomatis</span>
+        <button type="button" id="btn-play-choreo" class="btn-choreo-main">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span id="choreo-btn-text">Putar Koreografi (Spasi)</span>
+        </button>
+
+        <div class="dock-quick-triggers">
+          <button type="button" id="btn-trigger-popout" class="dock-pill-btn" title="Pintasan: P">
+            <span>Pop-Out 3D</span>
+            <kbd>P</kbd>
+          </button>
+          <button type="button" id="btn-trigger-check" class="dock-pill-btn" title="Pintasan: C">
+            <span>Centang ✓</span>
+            <kbd>C</kbd>
+          </button>
+          <button type="button" id="btn-trigger-bumper" class="dock-pill-btn" title="Pintasan: B">
+            <span>Bumper</span>
+            <kbd>B</kbd>
+          </button>
+          <button type="button" id="btn-compare-video" class="dock-pill-btn" title="Buka Video Referensi">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Video Referensi</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. PEMILIH MODE TAMPILAN (VIEWPORT MODE) -->
+      <div class="dock-section">
+        <span class="dock-label">Mode Tampilan</span>
+        <div class="dock-segmented" role="group" aria-label="Pilih Mode Tampilan">
+          <button type="button" class="seg-btn active" data-viewport="3d">3D iPhone</button>
+          <button type="button" class="seg-btn" data-viewport="2d">2D Datar</button>
+          <button type="button" class="seg-btn" data-viewport="fullscreen">Layar Penuh</button>
+        </div>
+      </div>
+
+      <!-- 3. NAVIGASI INSTAN 6 LAYAR APLIKASI (1 s.d. 6) -->
+      <div class="dock-section">
+        <span class="dock-label">Navigasi 6 Layar (Tombol 1-6)</span>
+        <div class="dock-screen-grid">
+          <button type="button" class="scr-btn active" data-screen="1"><kbd>1</kbd> Beranda</button>
+          <button type="button" class="scr-btn" data-screen="2"><kbd>2</kbd> Terverifikasi</button>
+          <button type="button" class="scr-btn" data-screen="3"><kbd>3</kbd> Katering H-1</button>
+          <button type="button" class="scr-btn" data-screen="4"><kbd>4</kbd> Mentor Escrow</button>
+          <button type="button" class="scr-btn" data-screen="5"><kbd>5</kbd> Tanya AI</button>
+          <button type="button" class="scr-btn" data-screen="6"><kbd>6</kbd> Lacak Pesanan</button>
+        </div>
+      </div>
+
+      <!-- 4. PENGATUR SUDUT KEMIRINGAN 3D (SLIDERS & PRESETS) -->
+      <div class="dock-section" id="dock-3d-controls">
+        <div class="dock-label-row">
+          <span class="dock-label">Sudut Kamera 3D</span>
+          <div class="angle-presets">
+            <button type="button" class="preset-chip active" data-preset="reference">Sudut Referensi</button>
+            <button type="button" class="preset-chip" data-preset="left">Miring Kiri</button>
+            <button type="button" class="preset-chip" data-preset="front">Hadap Depan</button>
+          </div>
+        </div>
+
+        <div class="sliders-grid">
+          <label class="slider-item">
+            <span>Rotate X: <strong id="val-rx">16°</strong></span>
+            <input type="range" id="slider-rx" min="-35" max="35" value="16" step="1">
+          </label>
+          <label class="slider-item">
+            <span>Rotate Y: <strong id="val-ry">-22°</strong></span>
+            <input type="range" id="slider-ry" min="-45" max="45" value="-22" step="1">
+          </label>
+          <label class="slider-item">
+            <span>Rotate Z: <strong id="val-rz">9°</strong></span>
+            <input type="range" id="slider-rz" min="-25" max="25" value="9" step="1">
+          </label>
+          <label class="slider-item">
+            <span>Zoom: <strong id="val-scale">0.84x</strong></span>
+            <input type="range" id="slider-scale" min="0.70" max="1.15" value="0.84" step="0.01">
+          </label>
+        </div>
+      </div>
+
+      <!-- 5. PEMILIH LATAR BELAKANG REKAMAN (CHROMA KEY & STUDIO PLATES) -->
+      <div class="dock-section">
+        <span class="dock-label">Latar Belakang Rekaman (Pintasan: G)</span>
+        <div class="bg-plate-grid">
+          <button type="button" class="plate-btn active" data-bg="studio">
+            <span class="plate-swatch swatch-studio"></span>
+            <span>Studio Putih Abu</span>
+          </button>
+          <button type="button" class="plate-btn" data-bg="chroma-green">
+            <span class="plate-swatch swatch-green"></span>
+            <span>Chroma Hijau (#00FF00)</span>
+          </button>
+          <button type="button" class="plate-btn" data-bg="chroma-blue">
+            <span class="plate-swatch swatch-blue"></span>
+            <span>Chroma Biru (#0000FF)</span>
+          </button>
+          <button type="button" class="plate-btn" data-bg="dark">
+            <span class="plate-swatch swatch-dark"></span>
+            <span>Studio Gelap</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- BADGE PETUNJUK KECIL POJOK KIRI BAWAH SAAT PANEL STUDIO TERSEMBUNYI -->
+  <button type="button" id="dock-hint-badge" class="dock-hint-badge" title="Klik untuk menampilkan panel studio">
+    <span>Tekan</span>
+    <kbd>H</kbd>
+    <span>untuk Studio Dock</span>
+  </button>
+
+  <!-- JENDELA PEMBANDING REFERENSI PICTURE-IN-PICTURE -->
+  <div id="pip-reference-window" class="pip-window" hidden>
+    <div class="pip-header">
+      <span>Pratinjau Gerak Referensi</span>
+      <div class="pip-actions">
+        <button type="button" id="pip-restart-btn" class="pip-mini-btn">Ulangi</button>
+        <button type="button" id="pip-close-btn" class="pip-mini-btn" aria-label="Tutup Jendela Referensi">✕</button>
+      </div>
+    </div>
+    <video id="pip-video" class="pip-video" controls loop muted playsinline preload="metadata">
+      <source src="/video2.mp4" type="video/mp4">
+      <source src="../video2.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- PANGGUNG UTAMA REKAMAN (3D STAGE WORKSPACE) -->
+  <main id="stage-workspace" class="stage-workspace">
+    <!-- Pencahayaan Jendela Studio  -->
+    <div class="studio-window-light" aria-hidden="true">
+      <div class="light-beam beam-1"></div>
+      <div class="light-beam beam-2"></div>
+      <div class="studio-floor-horizon"></div>
+    </div>
+
+    <!-- RIG 3D KAMERA & IPHONE 16 PRO -->
+    <div id="camera-scene" class="camera-scene">
+      <div id="iphone-rig" class="iphone-rig">
+
+        <!-- LAPISAN ORBIT & 4 IKON LAYANAN 3D MELAYANG -->
+        <div id="orbit-layer" class="orbit-layer" aria-hidden="true">
+          <div class="orbit-ring orbit-ring-outer"></div>
+          <div class="orbit-ring orbit-ring-inner"></div>
+
+          <!-- Ikon Melayang 1: Rumah / ART Harian (Kiri Atas) -->
+          <div class="floating-3d-tile tile-pos-tl">
+            <div class="tile-3d-card" id="orbit-icon-home"></div>
+          </div>
+
+          <!-- Ikon Melayang 2: Skuter Pengantar Katering (Kiri Bawah) -->
+          <div class="floating-3d-tile tile-pos-bl">
+            <div class="tile-3d-card" id="orbit-icon-scooter"></div>
+          </div>
+
+          <!-- Ikon Melayang 3: Kartu / Multi-Layanan (Kanan Atas) -->
+          <div class="floating-3d-tile tile-pos-tr">
+            <div class="tile-3d-card" id="orbit-icon-layers"></div>
+          </div>
+
+          <!-- Ikon Melayang 4: Kotak Paket / Katering (Kanan Tengah-Bawah) -->
+          <div class="floating-3d-tile tile-pos-br">
+            <div class="tile-3d-card" id="orbit-icon-box"></div>
+          </div>
+        </div>
+
+        <!-- BODI TITANIUM IPHONE 16 PRO (3 LAPISAN PELAT TITANIUM MEMBULAT DITUMPUK PADA SUMBU Z) -->
+        <div class="iphone-chassis">
+          <div class="chassis-layer chassis-plate-1" aria-hidden="true"></div>
+          <div class="chassis-layer chassis-plate-2" aria-hidden="true"></div>
+          <div class="chassis-layer chassis-plate-3" aria-hidden="true"></div>
+          <div class="chassis-backplate" aria-hidden="true"></div>
+
+          <!-- BEZEL DEPAN & LAYAR UTAMA PONSEL -->
+          <div class="iphone-bezel">
+            <div class="iphone-screen" id="iphone-screen">
+
+              <!-- STATUS BAR & DYNAMIC ISLAND -->
+              <div class="ios-statusbar">
+                <span class="ios-clock" id="status-clock">19:41</span>
+                <div class="dynamic-island" aria-hidden="true">
+                  <span class="di-sensor"></span>
+                  <span class="di-camera"></span>
+                </div>
+                <div class="ios-status-icons" aria-hidden="true">
+                  <svg width="15" height="11" viewBox="0 0 16 12" fill="currentColor">
+                    <rect x="0" y="8" width="2.8" height="4" rx="0.8"/>
+                    <rect x="4.2" y="5.5" width="2.8" height="6.5" rx="0.8"/>
+                    <rect x="8.4" y="3" width="2.8" height="9" rx="0.8"/>
+                    <rect x="12.6" y="0" width="2.8" height="12" rx="0.8"/>
+                  </svg>
+                  <svg width="14" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M1.5 4.2C5.2 1 10.8 1 14.5 4.2"/>
+                    <path d="M4.2 7C6.4 5 9.6 5 11.8 7"/>
+                    <circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none"/>
+                  </svg>
+                  <svg width="22" height="11" viewBox="0 0 24 12" fill="none">
+                    <rect x="0.8" y="1" width="19" height="10" rx="3" stroke="currentColor" stroke-width="1.4"/>
+                    <rect x="2.5" y="2.8" width="15.5" height="6.4" rx="1.6" fill="currentColor"/>
+                    <path d="M21.2 4V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- WALLPAPER GLASS OVERLAY -->
+              <div id="ios-lock-glass" class="ios-lock-glass" aria-hidden="true">
+                <div class="glass-wave wave-1"></div>
+                <div class="glass-wave wave-2"></div>
+              </div>
+
+              <!-- =========================================================
+                   CONTAINER 6 LAYAR APLIKASI SERVIA (100% BAHASA INDONESIA)
+                   ========================================================= -->
+              <div class="app-views-container" id="app-views-container">
+
+                <!-- =======================================================
+                     LAYAR 1: BERANDA UTAMA 
+                     ======================================================= -->
+                <section id="screen-1" class="app-screen active" aria-label="Beranda Utama Servia">
+                  <!-- Header Hijau Zamrud -->
+                  <div class="app-emerald-header">
+                    <div class="app-header-toprow">
+                      <div class="app-brand-cluster">
+                        <div class="app-header-logo-box">
+                          <img src="/logo.png" alt="Logo Servia" class="servia-symbol-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo.png';}">
+                        </div>
+                        <div>
+                          <span class="app-wordmark">Servia</span>
+                          <button type="button" class="app-loc-pill" id="btn-change-loc">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                              <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span id="active-loc-label">Telukjambe Timur, Karawang ▾</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="app-header-badges">
+                        <button type="button" class="hdr-icon-btn" data-goto-screen="6" aria-label="Notifikasi Pesanan">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                          </svg>
+                          <span class="hdr-badge-red">1</span>
+                        </button>
+                        <button type="button" class="hdr-icon-btn" data-goto-screen="5" aria-label="Pesan dan Asisten AI">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                          </svg>
+                          <span class="hdr-badge-red">20</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Kolom Pencarian Putih Membulat -->
+                    <div class="app-search-bar">
+                      <svg class="search-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1D935E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      </svg>
+                      <input type="text" id="home-search-input" class="app-search-input" placeholder="Cari katering kantor, mentor skripsi, servis AC..." aria-label="Cari layanan di Servia">
+                    </div>
+                  </div>
+
+                  <!-- Konten Gulir Beranda -->
+                  <div class="app-scroll-body" id="home-scroll-body">
+                    <!-- Baris Filter Cepat (Online vs Offline) -->
+                    <div class="quick-filter-row" role="tablist" aria-label="Filter Mode Layanan">
+                      <button type="button" class="qf-chip active" data-mode="all">Semua Jasa</button>
+                      <button type="button" class="qf-chip" data-mode="offline">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                          <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span>Tatap Muka (Offline)</span>
+                      </button>
+                      <button type="button" class="qf-chip" data-mode="online">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                          <line x1="8" y1="21" x2="16" y2="21"></line>
+                          <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                        <span>Daring (Online)</span>
+                      </button>
+                      <button type="button" class="qf-chip" data-mode="slhs">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                        <span>Mitra Berizin SLHS &amp; KYC</span>
+                      </button>
+                    </div>
+
+                    <!-- Dua Kartu Banner Utama Berdampingan  -->
+                    <div class="dual-hero-banners">
+                      <!-- Kartu Kiri: Katering KIIC -->
+                      <div class="banner-card banner-left" id="banner-catering-trigger" role="button" tabindex="0">
+                        <div class="banner-text-col">
+                          <span class="banner-micro">Langganan Makan Siang KIIC</span>
+                          <strong class="banner-heading">Paket Hemat 5 Hari</strong>
+                          <span class="banner-cta-pill">Pesan Sekarang</span>
+                        </div>
+                        <div class="banner-art-col" id="banner-scooter-svg"></div>
+                      </div>
+
+                      <!-- Kartu Kanan: Saldo ServiaPay & Escrow -->
+                      <div class="banner-card banner-right" data-goto-screen="4" role="button" tabindex="0">
+                        <div class="banner-text-col">
+                          <span class="banner-micro-teal">Saldo ServiaPay &amp; Escrow</span>
+                          <span class="banner-sub-label">Rekening Bersama</span>
+                          <strong class="banner-balance">Rp 1.117.000</strong>
+                        </div>
+                        <div class="banner-art-col banner-art-escrow" id="banner-escrow-svg"></div>
+                      </div>
+                    </div>
+
+                    <!-- Grid 8 Ikon Kategori Layanan (4 Kolom x 2 Baris dengan SVG Berwarna) -->
+                    <div class="category-grid-8" aria-label="Kategori Layanan Servia">
+                      <button type="button" class="cat-tile" data-goto-screen="6">
+                        <div class="cat-icon-box" id="cat-icon-transport"></div>
+                        <span class="cat-name">Antar &amp; Kurir</span>
+                      </button>
+
+                      <button type="button" class="cat-tile" data-goto-screen="3">
+                        <div class="cat-icon-box" id="cat-icon-catering"></div>
+                        <span class="cat-name">Katering Harian</span>
+                      </button>
+
+                      <button type="button" class="cat-tile" data-goto-screen="6">
+                        <div class="cat-icon-box" id="cat-icon-jastip">
+                          <span class="cat-badge-count">1</span>
+                        </div>
+                        <span class="cat-name">Titip Belanja</span>
+                      </button>
+
+                      <button type="button" class="cat-tile" data-goto-screen="4">
+                        <div class="cat-icon-box" id="cat-icon-escrow"></div>
+                        <span class="cat-name">Rekening Escrow</span>
+                      </button>
+
+                      <button type="button" class="cat-tile" data-goto-screen="4">
+                        <div class="cat-icon-box" id="cat-icon-mentor"></div>
+                        <span class="cat-name">Mentor Skripsi</span>
+                      </button>
+
+                      <button type="button" class="cat-tile" data-popout-service="techfix">
+                        <div class="cat-icon-box" id="cat-icon-techfix"></div>
+                        <span class="cat-name">Servis Gawai</span>
+                      </button>
+
+                      <button type="button" class="cat-tile" data-popout-service="homecare">
+                        <div class="cat-icon-box" id="cat-icon-homecare"></div>
+                        <span class="cat-name">ART &amp; Bersih</span>
+                      </button>
+
+                      <button type="button" class="cat-tile" data-goto-screen="2">
+                        <div class="cat-icon-box" id="cat-icon-bills"></div>
+                        <span class="cat-name">Tagihan &amp; Kuota</span>
+                      </button>
+                    </div>
+
+                    <!-- Seksi Daftar Layanan ("Layanan Pilihan di Karawang" + Lihat Semua) -->
+                    <div class="section-row-head">
+                      <h2 class="app-sec-title">Layanan Pilihan di Karawang</h2>
+                      <button type="button" class="app-see-all" data-goto-screen="2">Lihat Semua</button>
+                    </div>
+
+                    <div class="service-cards-list" id="home-service-list">
+                      <!-- Layanan 1: Katering Mingguan Kantor KIIC -->
+                      <article class="srv-card" data-mode="offline slhs" data-popout-service="catering" tabindex="0" role="button">
+                        <div class="srv-card-left">
+                          <div class="srv-avatar bg-green-tint">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#136F47" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                              <path d="M7 2v20"></path>
+                              <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                            </svg>
+                          </div>
+                          <div class="srv-info">
+                            <div class="srv-badges-line">
+                              <span class="srv-verified-pill">SLHS Terverifikasi</span>
+                              <span class="srv-time-pill">Tiba 11.15 WIB di Lobi</span>
+                            </div>
+                            <h3 class="srv-title">Dapur Bu Siti Aminah: Katering Mingguan Kantor KIIC</h3>
+                            <div class="srv-meta-row">
+                              <span class="srv-price">Rp125.000 / pekan</span>
+                              <span class="srv-dot">•</span>
+                              <span class="srv-rating">★ 4.9 (184)</span>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+
+                      <!-- Layanan 2: Bimbingan Olah Data Python, R & SPSS -->
+                      <article class="srv-card" data-mode="online offline slhs" data-popout-service="mentor" tabindex="0" role="button">
+                        <div class="srv-card-left">
+                          <div class="srv-avatar bg-indigo-tint">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3730A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                            </svg>
+                          </div>
+                          <div class="srv-info">
+                            <div class="srv-badges-line">
+                              <span class="srv-verified-pill pill-indigo">IPK 3.88 Terverifikasi</span>
+                              <span class="srv-time-pill">Rekening Bersama Escrow</span>
+                            </div>
+                            <h3 class="srv-title">Fajar Pratama, S.Si.: Bimbingan Olah Data Python, R &amp; SPSS</h3>
+                            <div class="srv-meta-row">
+                              <span class="srv-price">Rp250.000 / modul</span>
+                              <span class="srv-dot">•</span>
+                              <span class="srv-rating">★ 5.0 (92)</span>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+
+                      <!-- Layanan 3: Karawang TechFix -->
+                      <article class="srv-card" data-mode="offline" data-popout-service="techfix" tabindex="0" role="button">
+                        <div class="srv-card-left">
+                          <div class="srv-avatar bg-sky-tint">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                            </svg>
+                          </div>
+                          <div class="srv-info">
+                            <div class="srv-badges-line">
+                              <span class="srv-verified-pill pill-sky">Garansi 14 Hari</span>
+                              <span class="srv-time-pill">Estimasi Selesai 2 Jam</span>
+                            </div>
+                            <h3 class="srv-title">Karawang TechFix: Cuci AC &amp; Servis Laptop Panggilan</h3>
+                            <div class="srv-meta-row">
+                              <span class="srv-price">Mulai Rp50.000</span>
+                              <span class="srv-dot">•</span>
+                              <span class="srv-rating">★ 4.8 (215)</span>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+
+                      <!-- Layanan 4: Teh Rina Homecare -->
+                      <article class="srv-card" data-mode="offline slhs" data-popout-service="homecare" tabindex="0" role="button">
+                        <div class="srv-card-left">
+                          <div class="srv-avatar bg-pink-tint">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DB2777" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                          </div>
+                          <div class="srv-info">
+                            <div class="srv-badges-line">
+                              <span class="srv-verified-pill pill-pink">Identitas KYC Aktif</span>
+                              <span class="srv-time-pill">Skor Kepercayaan 98%</span>
+                            </div>
+                            <h3 class="srv-title">Teh Rina Homecare: Jasa ART Bersih Kos &amp; Cuci Gosok</h3>
+                            <div class="srv-meta-row">
+                              <span class="srv-price">Rp65.000 / kunjungan</span>
+                              <span class="srv-dot">•</span>
+                              <span class="srv-rating">★ 4.9 (140)</span>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- =======================================================
+                     LAYAR 2: TAMPILAN KONFIRMASI PESANAN & LAYANAN TERVERIFIKASI
+                     
+                     ======================================================= -->
+                <section id="screen-2" class="app-screen" aria-label="Layanan Terverifikasi dan Konfirmasi Pesanan">
+                  <div class="app-emerald-header">
+                    <div class="verified-header-row">
+                      <div class="verified-hdr-logo-box">
+                        <img src="/logo.png" alt="Logo Servia" class="servia-symbol-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo.png';}">
+                      </div>
+                      <div>
+                        <span class="verified-hdr-sub">Ekosistem Mitra Karawang</span>
+                        <h2 class="verified-hdr-title">Servia Terverifikasi</h2>
+                      </div>
+                    </div>
+                    <div class="app-search-bar">
+                      <svg class="search-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1D935E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      </svg>
+                      <input type="text" class="app-search-input" placeholder="Cari layanan terverifikasi..." readonly>
+                    </div>
+                  </div>
+
+                  <div class="app-scroll-body">
+                    <!-- Banner Servia: Platform layanan serbaguna  -->
+                    <div class="verified-brand-banner">
+                      <div class="vb-logo-box">
+                        <img src="/logo.png" alt="Simbol S" class="servia-symbol-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo.png';}">
+                      </div>
+                      <div class="vb-text">
+                        <span class="vb-eyebrow">Servia Indonesia</span>
+                        <strong>Platform layanan serbaguna</strong>
+                      </div>
+                      <button type="button" class="vb-btn" data-goto-screen="3">Lihat Detail &gt;</button>
+                    </div>
+
+                    <!-- Grid 4x2 Layanan Terkonfirmasi  -->
+                    <div class="verified-grid-8">
+                      <button type="button" class="v-tile" data-goto-screen="3">
+                        <div class="v-tile-icon bg-sky-soft">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2">
+                            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                            <path d="M2 10h20"></path>
+                          </svg>
+                        </div>
+                        <span class="v-tile-label">Katering KIIC</span>
+                      </button>
+
+                      <button type="button" class="v-tile" data-goto-screen="4">
+                        <div class="v-tile-icon bg-orange-soft">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="2.2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                          </svg>
+                        </div>
+                        <span class="v-tile-label">Bimbingan Data</span>
+                      </button>
+
+                      <button type="button" class="v-tile" data-popout-service="catering">
+                        <div class="v-tile-icon bg-red-soft">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2.2">
+                            <path d="M12 2L15 8L21 9L16.5 14L18 20L12 17L6 20L7.5 14L3 9L9 8L12 2Z"></path>
+                          </svg>
+                        </div>
+                        <span class="v-tile-label">Pesanan Aktif</span>
+                      </button>
+
+                      <button type="button" class="v-tile" data-goto-screen="6">
+                        <div class="v-tile-icon bg-emerald-soft">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#136F47" stroke-width="2.2">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                          </svg>
+                        </div>
+                        <span class="v-tile-label">Lacak Kurir</span>
+                      </button>
+
+                      <button type="button" class="v-tile" data-goto-screen="6">
+                        <span class="ribbon-baru">BARU</span>
+                        <div class="v-tile-icon bg-sky-soft">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2">
+                            <circle cx="7" cy="18" r="2"></circle>
+                            <circle cx="17" cy="18" r="2"></circle>
+                            <path d="M5 18H3v-5l4-5h7l4 5h3v5h-2"></path>
+                          </svg>
+                        </div>
+                        <span class="v-tile-label">Drop-Point KIIC</span>
+                      </button>
+
+                      <!-- TILE TARGET CENTANG HIJAU BESAR (✓) -->
+                      <button type="button" class="v-tile v-tile-confirmed" id="confirmed-check-slot">
+                        <div class="big-check-circle" id="screen2-check-badge">
+                          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1D935E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                          </svg>
+                        </div>
+                        <span class="v-tile-label">Terkonfirmasi</span>
+                      </button>
+
+                      <button type="button" class="v-tile" data-goto-screen="4">
+                        <div class="v-tile-icon bg-emerald-soft">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#136F47" stroke-width="2.2">
+                            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                            <line x1="7" y1="9" x2="17" y2="9"></line>
+                            <line x1="7" y1="13" x2="13" y2="13"></line>
+                          </svg>
+                        </div>
+                        <span class="v-tile-label">Bukti Escrow</span>
+                      </button>
+
+                      <button type="button" class="v-tile" data-goto-screen="3">
+                        <span class="ribbon-baru">BARU</span>
+                        <div class="v-tile-icon bg-orange-soft">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="2.2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                          </svg>
+                        </div>
+                        <span class="v-tile-label">Izin SLHS</span>
+                      </button>
+                    </div>
+
+                    <!-- Seksi Bawah Layar 2: Layanan Terjadwal -->
+                    <div class="section-row-head">
+                      <h3 class="app-sec-title">Layanan Terjadwal &amp; Jaminan</h3>
+                      <button type="button" class="app-see-all" id="btn-reopen-popout">Buka Kartu 3D</button>
+                    </div>
+
+                    <div class="verified-bottom-trio">
+                      <div class="trio-card" data-goto-screen="3" role="button" tabindex="0">
+                        <div class="trio-icon bg-emerald-soft">
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D935E" stroke-width="2.4">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                          </svg>
+                        </div>
+                        <strong>Jeda H-1 Aktif</strong>
+                        <span>Saldo Rollover</span>
+                      </div>
+
+                      <div class="trio-card" data-goto-screen="6" role="button" tabindex="0">
+                        <div class="trio-icon bg-emerald-soft">
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D935E" stroke-width="2.2">
+                            <rect x="1" y="3" width="15" height="13"></rect>
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                          </svg>
+                        </div>
+                        <strong>Bebas Ongkir</strong>
+                        <span>Lobi Kantor KIIC</span>
+                      </div>
+
+                      <div class="trio-card" data-goto-screen="4" role="button" tabindex="0">
+                        <span class="ribbon-baru">BARU</span>
+                        <div class="trio-icon bg-orange-soft">
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="2.2">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 8v8M8 12h8"></path>
+                          </svg>
+                        </div>
+                        <strong>Smart Escrow</strong>
+                        <span>Garansi Modul</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- =======================================================
+                     LAYAR 3: KATERING TERJADWAL & JEDA LANGGANAN H-1
+                     ======================================================= -->
+                <section id="screen-3" class="app-screen" aria-label="Halaman Katering Terjadwal dan Jeda Langganan H-1">
+                  <div class="subscreen-header">
+                    <button type="button" class="sub-back-btn" data-goto-screen="1" aria-label="Kembali ke Beranda">←</button>
+                    <div>
+                      <h2 class="sub-title">Katering Mingguan KIIC</h2>
+                      <span class="sub-subtitle">Dapur Bu Siti Aminah • SLHS-3215-KRW-2026</span>
+                    </div>
+                    <span class="slhs-pill">SLHS Resmi</span>
+                  </div>
+
+                  <div class="app-scroll-body">
+                    <!-- Pemilih Titik Drop-Point Karawang -->
+                    <div class="app-module-card">
+                      <label for="droppoint-select" class="module-label">Titik Drop-Point Pengantaran Kolektif (Tiba 11.15 s.d. 11.40 WIB)</label>
+                      <select id="droppoint-select" class="app-select">
+                        <option value="Lobi Gedung Kawasan Industri KIIC">Lobi Gedung Kawasan Industri KIIC</option>
+                        <option value="Pos Terpadu Suryacipta">Pos Terpadu Suryacipta</option>
+                        <option value="Galuh Mas Karawang">Galuh Mas Karawang</option>
+                        <option value="Kampus UNSIKA Telukjambe">Kampus UNSIKA Telukjambe</option>
+                      </select>
+                    </div>
+
+                    <!-- Fitur Interaktif "Jeda Langganan H-1" -->
+                    <div class="app-module-card highlight-border">
+                      <div class="module-head-row">
+                        <strong>Jeda Langganan H-1 (Auto-Rollover)</strong>
+                        <span class="cutoff-tag">Batas H-1 Pkl 19.00 WIB</span>
+                      </div>
+                      <p class="module-helper">Klik tombol hari untuk menjeda pengantaran saat dinas luar atau cuti:</p>
+
+                      <div class="h1-days-grid" role="group" aria-label="Pengaturan hari langganan Senin sampai Jumat">
+                        <button type="button" class="h1-day-btn active" data-h1-day="Senin">
+                          <span class="h1-d-name">Sen</span>
+                          <span class="h1-d-state">Aktif</span>
+                        </button>
+                        <button type="button" class="h1-day-btn active" data-h1-day="Selasa">
+                          <span class="h1-d-name">Sel</span>
+                          <span class="h1-d-state">Aktif</span>
+                        </button>
+                        <button type="button" class="h1-day-btn active" data-h1-day="Rabu">
+                          <span class="h1-d-name">Rab</span>
+                          <span class="h1-d-state">Aktif</span>
+                        </button>
+                        <button type="button" class="h1-day-btn paused" data-h1-day="Kamis">
+                          <span class="h1-d-name">Kam</span>
+                          <span class="h1-d-state">Dijeda</span>
+                        </button>
+                        <button type="button" class="h1-day-btn active" data-h1-day="Jumat">
+                          <span class="h1-d-name">Jum</span>
+                          <span class="h1-d-state">Aktif</span>
+                        </button>
+                      </div>
+
+                      <div class="h1-info-box" id="h1-rollover-alert">
+                        Pengantaran hari Kamis dijeda (sebelum batas pukul 19.00 WIB H-1). Saldo Rp25.000 otomatis disimpan untuk memperpanjang hari langgananmu tanpa biaya denda.
+                      </div>
+                    </div>
+
+                    <!-- Jadwal Menu 5 Hari Kerja -->
+                    <div class="app-module-card">
+                      <strong class="module-label">Jadwal Menu Bergizi Seimbang (Rp25.000 / Porsi)</strong>
+                      <div class="menu-5days-list">
+                        <div class="menu-day-row">
+                          <span class="m-day">Senin</span>
+                          <div class="m-dish">
+                            <strong>Ayam Bakar Madu + Tumis Buncis Wortel</strong>
+                            <span>Nasi Merah/Putih, Tahu Bacem, Buah • 640 kkal</span>
+                          </div>
+                        </div>
+                        <div class="menu-day-row">
+                          <span class="m-day">Selasa</span>
+                          <div class="m-dish">
+                            <strong>Ikan Dori Asam Manis + Capcay Kuah Segar</strong>
+                            <span>Nasi Putih, Tempe Mendoan, Pisang • 610 kkal</span>
+                          </div>
+                        </div>
+                        <div class="menu-day-row">
+                          <span class="m-day">Rabu</span>
+                          <div class="m-dish">
+                            <strong>Daging Sapi Lada Hitam + Brokoli Bawang Putih</strong>
+                            <span>Nasi Merah/Putih, Perkedel Kentang • 680 kkal</span>
+                          </div>
+                        </div>
+                        <div class="menu-day-row">
+                          <span class="m-day">Kamis</span>
+                          <div class="m-dish">
+                            <strong>Ayam Suwir Kemangi + Sayur Asem Sunda</strong>
+                            <span>Nasi Putih, Tempe Goreng, Pepaya • 620 kkal</span>
+                          </div>
+                        </div>
+                        <div class="menu-day-row">
+                          <span class="m-day">Jumat</span>
+                          <div class="m-dish">
+                            <strong>Rendang Daging Empuk + Daun Singkong Rebus</strong>
+                            <span>Nasi Putih, Telur Balado, Jeruk Manis • 670 kkal</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Ringkasan Biaya Transparan -->
+                    <div class="app-module-card pricing-summary-card">
+                      <div class="price-line">
+                        <span>Paket 5 Hari Kerja (Senin s.d. Jumat)</span>
+                        <strong>Rp125.000</strong>
+                      </div>
+                      <div class="price-line">
+                        <span>Biaya Layanan Pembeli</span>
+                        <strong>Rp2.000</strong>
+                      </div>
+                      <div class="price-line price-free">
+                        <span>Ongkos Kirim Konsolidasi Drop-Point</span>
+                        <strong>Rp0 / Gratis</strong>
+                      </div>
+                      <div class="price-line price-total">
+                        <span>Total Pembayaran Mingguan</span>
+                        <strong>Rp127.000</strong>
+                      </div>
+                      <button type="button" class="btn-app-primary" data-popout-service="catering">
+                        Pesan Langganan Katering Sekarang
+                      </button>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- =======================================================
+                     LAYAR 4: BIMBINGAN AKADEMIK & REKENING BERSAMA (SMART ESCROW)
+                     ======================================================= -->
+                <section id="screen-4" class="app-screen" aria-label="Halaman Bimbingan Akademik dan Smart Milestone Escrow">
+                  <div class="subscreen-header">
+                    <button type="button" class="sub-back-btn" data-goto-screen="1" aria-label="Kembali ke Beranda">←</button>
+                    <div>
+                      <h2 class="sub-title">Mentor Akademik &amp; Data</h2>
+                      <span class="sub-subtitle">Peer-to-Peer Mentoring • Galuh Mas &amp; UNSIKA</span>
+                    </div>
+                    <span class="slhs-pill pill-orange">Anti-Joki</span>
+                  </div>
+
+                  <div class="app-scroll-body">
+                    <!-- Profil Mentor Fajar Pratama, S.Si. -->
+                    <div class="app-module-card mentor-profile-card">
+                      <div class="mentor-top">
+                        <div class="mentor-avatar">FP</div>
+                        <div>
+                          <h3 class="mentor-name">Fajar Pratama, S.Si.</h3>
+                          <p class="mentor-role">Spesialis Python, R, SPSS &amp; Metodologi Skripsi</p>
+                        </div>
+                      </div>
+                      <div class="mentor-badges-wrap">
+                        <span class="m-cred-badge">Lulusan Cumlaude IPK 3.88</span>
+                        <span class="m-cred-badge">Portofolio GitHub Terverifikasi</span>
+                        <span class="m-cred-badge m-cred-warn">Pakta Integritas Anti-Joki</span>
+                      </div>
+                      <p class="mentor-bio">
+                        Pendampingan terstruktur untuk mahasiswa tingkat akhir UNSIKA dan UBP Karawang. Fokus pada transfer pemahaman algoritma, uji statistik, dan kesiapan sidang tanpa pembuatan karya curang.
+                      </p>
+                    </div>
+
+                    <!-- Rincian Paket Rp250.000 / modul -->
+                    <div class="app-module-card">
+                      <div class="module-head-row">
+                        <strong>Paket Bimbingan Berbasis Modul</strong>
+                        <span class="module-price-highlight">Rp250.000 / modul</span>
+                      </div>
+                      <ul class="mentor-scope-list">
+                        <li><strong>120 Menit Live Mentoring Privat 1-on-1:</strong> Tatap muka di kawasan Galuh Mas / UNSIKA atau daring via layar interaktif.</li>
+                        <li><strong>7 Hari Masa Pendampingan Revisi:</strong> Konsultasi lanjutan dan tanya jawab kode/statistik pasca sesi utama.</li>
+                        <li><strong>Jaminan Rekening Bersama:</strong> Dana aman dan baru diteruskan ke mentor setelah modul selesai direview mahasiswa.</li>
+                      </ul>
+                    </div>
+
+                    <!-- Tahapan Rekening Bersama (Smart Milestone Escrow) -->
+                    <div class="app-module-card highlight-border">
+                      <div class="module-head-row">
+                        <strong>Status Smart Milestone Escrow</strong>
+                        <span class="cutoff-tag">4 Tahap Proteksi</span>
+                      </div>
+
+                      <div class="escrow-progress-track" aria-hidden="true">
+                        <div class="escrow-progress-fill" id="escrow-progress-fill" style="width: 50%;"></div>
+                      </div>
+
+                      <div class="escrow-interactive-steps" role="group" aria-label="Tahapan Pencairan Dana Rekening Bersama">
+                        <button type="button" class="esc-stage-btn completed" data-escrow-step="1">
+                          <span class="esc-num">1</span>
+                          <div class="esc-text">
+                            <strong>Dana Rp250.000 Disimpan di Rekening Bersama Servia</strong>
+                            <span>Saldo terkunci aman sebelum sesi dimulai</span>
+                          </div>
+                        </button>
+
+                        <button type="button" class="esc-stage-btn active" data-escrow-step="2">
+                          <span class="esc-num">2</span>
+                          <div class="esc-text">
+                            <strong>Sesi Bimbingan Privat 120 Menit Berlangsung</strong>
+                            <span>Bedah metodologi, pengujian algoritma, &amp; olah data</span>
+                          </div>
+                        </button>
+
+                        <button type="button" class="esc-stage-btn" data-escrow-step="3">
+                          <span class="esc-num">3</span>
+                          <div class="esc-text">
+                            <strong>Pendampingan Revisi 7 Hari &amp; Uji Pemahaman Metodologi</strong>
+                            <span>Tanya jawab koreksi dosen pembimbing</span>
+                          </div>
+                        </button>
+
+                        <button type="button" class="esc-stage-btn" data-escrow-step="4">
+                          <span class="esc-num">4</span>
+                          <div class="esc-text">
+                            <strong>Konfirmasi Mahasiswa Selesai &amp; Pencairan Dana ke Mentor</strong>
+                            <span>Dana Rp250.000 diteruskan ke rekening Fajar Pratama</span>
+                          </div>
+                        </button>
+                      </div>
+
+                      <div class="h1-info-box" id="escrow-status-banner">
+                        Tahap 2 Aktif: Sesi Bimbingan Privat 120 Menit sedang berlangsung. Dana Rp250.000 tetap tersimpan aman di Rekening Bersama Servia.
+                      </div>
+
+                      <button type="button" class="btn-app-primary" data-popout-service="mentor">
+                        Jadwalkan Sesi Mentoring Sekarang
+                      </button>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- =======================================================
+                     LAYAR 5: ASISTEN PENCARI JASA AI (SERVIA AI CONCIERGE)
+                     ======================================================= -->
+                <section id="screen-5" class="app-screen" aria-label="Asisten Pencari Jasa AI Servia">
+                  <div class="subscreen-header ai-header">
+                    <div class="ai-hdr-logo-box">
+                      <img src="/logo.png" alt="Logo Servia" class="servia-symbol-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo.png';}">
+                    </div>
+                    <div>
+                      <h2 class="sub-title">Asisten Pencari Jasa Servia</h2>
+                      <span class="sub-subtitle">Mode Privasi Anonim Aktif • Karawang</span>
+                    </div>
+                  </div>
+
+                  <div class="ai-chat-body" id="ai-chat-stream">
+                    <div class="chat-bubble chat-ai">
+                      <p>
+                        Halo! Aku <strong>Servia AI Concierge</strong>. Ceritakan kebutuhan harianmu, lokasi di Karawang, tenggat waktu, serta anggaranmu. Nomor telepon dan alamat kos/rumahmu disamarkan otomatis sampai pesanan aktif.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- 3 Tombol Kalimat Cepat -->
+                  <div class="ai-quick-prompts" aria-label="Kalimat cepat obrolan AI">
+                    <button type="button" class="ai-prompt-chip" data-prompt-key="katering">
+                      "Aku kerja di KIIC, butuh katering siang Rp25.000/porsi yang datang sebelum jam 12"
+                    </button>
+                    <button type="button" class="ai-prompt-chip" data-prompt-key="skripsi">
+                      "Skripsiku mentok di olah data Python dan uji statistik, cari mentor minggu ini"
+                    </button>
+                    <button type="button" class="ai-prompt-chip" data-prompt-key="ac">
+                      "AC kamar kos di Telukjambe kurang dingin, cari teknisi yang harganya jujur"
+                    </button>
+                  </div>
+
+                  <!-- Input Obrolan Bebas -->
+                  <form id="ai-chat-form" class="ai-input-bar">
+                    <input
+                      type="text"
+                      id="ai-chat-input"
+                      class="ai-text-input"
+                      placeholder="Ketik kebutuhanmu di Karawang..."
+                      autocomplete="off"
+                      aria-label="Ketik pesan ke Asisten AI Servia"
+                    >
+                    <button type="submit" class="ai-send-btn" aria-label="Kirim Pesan">Kirim</button>
+                  </form>
+                </section>
+
+                <!-- =======================================================
+                     LAYAR 6: PELACAKAN PESANAN & BUKTI PENGANTARAN
+                     ======================================================= -->
+                <section id="screen-6" class="app-screen" aria-label="Pelacakan Pesanan dan Bukti Pengantaran">
+                  <div class="subscreen-header">
+                    <button type="button" class="sub-back-btn" data-goto-screen="1" aria-label="Kembali ke Beranda">←</button>
+                    <div>
+                      <h2 class="sub-title">Lacak Pengantaran Kolektif</h2>
+                      <span class="sub-subtitle">Batch #KIIC-1120 • 18 Porsi Satu Gedung</span>
+                    </div>
+                    <span class="slhs-pill">Tiba 11:20 WIB</span>
+                  </div>
+
+                  <div class="app-scroll-body">
+                    <!-- Peta Rute Kurir Kolektif Menuju Lobi KIIC -->
+                    <div class="app-module-card route-map-card">
+                      <div class="map-svg-box">
+                        <svg viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect width="320" height="130" rx="12" fill="#E6F7EE"/>
+                          <path d="M0 40H320M0 95H320M90 0V130M220 0V130" stroke="#CFEBE0" stroke-width="6"/>
+                          <path d="M36 96C85 96 110 42 175 42C225 42 250 68 282 68" stroke="#1D935E" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 6"/>
+                          <circle cx="36" cy="96" r="8" fill="#093522"/>
+                          <circle cx="195" cy="46" r="11" fill="#F47B20" stroke="#FFFFFF" stroke-width="3"/>
+                          <circle cx="282" cy="68" r="9" fill="#1D935E" stroke="#FFFFFF" stroke-width="3"/>
+                        </svg>
+                        <div class="map-floating-pills">
+                          <span class="map-pill">Asal: Dapur Bu Siti (Telukjambe)</span>
+                          <span class="map-pill map-pill-dest">Tujuan: Lobi Utama KIIC (11:20 WIB)</span>
+                        </div>
+                      </div>
+
+                      <div class="courier-status-row">
+                        <div>
+                          <strong>Kurir Konsolidasi: Kang Dedi Kurniawan</strong>
+                          <span>Box Termal Higienis Berinsulasi • Bebas Ongkir Harian</span>
+                        </div>
+                        <span class="trust-score-pill">Trust 99%</span>
+                      </div>
+                    </div>
+
+                    <!-- Kartu Foto Bukti Pengantaran (Proof of Delivery) -->
+                    <div class="app-module-card">
+                      <div class="module-head-row">
+                        <strong>Foto Bukti Pengantaran (Proof of Delivery)</strong>
+                        <span class="slhs-pill">Segel Utuh</span>
+                      </div>
+                      <div class="pod-visual-wrap" id="pod-illustration-slot"></div>
+                      <div class="pod-caption">
+                        <strong>Meja Penerima Tamu Lobi Gedung KIIC</strong>
+                        <p>Diterima oleh Resepsionis Shift Pagi pukul 11:18 WIB. Seluruh 18 kotak makan siang bersegel SLHS siap diambil sebelum jam istirahat 11:30 WIB.</p>
+                      </div>
+                    </div>
+
+                    <!-- Bantuan Cepat (Respon di Bawah 5 Menit) -->
+                    <div class="app-module-card">
+                      <div class="helpdesk-row">
+                        <div>
+                          <strong>Pusat Bantuan Cepat Servia</strong>
+                          <p>Jaminan respon langsung oleh tim operasional lokal Karawang.</p>
+                        </div>
+                        <button type="button" id="btn-fast-helpdesk" class="btn-helpdesk">
+                          Bantuan Cepat (&lt; 5 Menit)
+                        </button>
+                      </div>
+                      <div id="helpdesk-live-reply" class="h1-info-box" hidden>
+                        Tim Helpdesk Karawang (CS Raka) terhubung dalam 42 detik: "Halo Kak Nadia, paket makan siang Batch #KIIC-1120 sudah berada di rak khusus Lobi Utama Gedung B. Selamat menikmati makan siang!"
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+              </div>
+
+              <!-- =========================================================
+                   LAPISAN KARTU LAYANAN POP-OUT 3D & KURSOR INTERAKTIF
+                   
+                   ========================================================= -->
+              <div id="popout-stage-layer" class="popout-stage-layer" aria-hidden="true">
+                <!-- Lembar Kaca Belakang (Glassmorphism Backing Plane) -->
+                <div class="popout-glass-backing"></div>
+
+                <!-- Kartu Utama Pop-Out 3D -->
+                <div class="popout-card-3d" id="popout-card-3d" role="dialog" aria-label="Rincian Paket Layanan 3D">
+                  <div class="popout-card-header">
+                    <div class="popout-hdr-text">
+                      <span class="popout-badge" id="popout-badge">SLHS Terverifikasi • Tiba 11.15 WIB</span>
+                      <h3 class="popout-title" id="popout-title">Paket Katering Mingguan KIIC</h3>
+                      <span class="popout-price" id="popout-price">Rp125.000 / pekan (5 Hari Kerja)</span>
+                    </div>
+                    <div class="popout-hdr-art" id="popout-hdr-art"></div>
+                  </div>
+
+                  <div class="popout-card-body">
+                    <div class="popout-meta-row">
+                      <div class="popout-lines">
+                        <span class="popout-line-main" id="popout-desc-1">Drop-Point Lobi Kantor KIIC (Bebas Ongkir)</span>
+                        <span class="popout-line-sub" id="popout-desc-2">Bisa Jeda H-1 Maks. Pkl 19.00 WIB • Auto-Rollover</span>
+                      </div>
+                      <button type="button" class="popout-select-pill" id="popout-schedule-btn">Pilih Jadwal &gt;</button>
+                    </div>
+
+                    <!-- Slider Bar Hijau Interaktif -->
+                    <div class="popout-slider-wrap">
+                      <div class="popout-slider-labels">
+                        <span>Durasi Paket: <strong id="popout-duration-label">1 Pekan (5 Porsi)</strong></span>
+                        <strong id="popout-total-calc">Total: Rp127.000</strong>
+                      </div>
+                      <input type="range" id="popout-range-slider" class="popout-range-slider" min="1" max="4" value="2" step="1" aria-label="Pilih Durasi Paket">
+                    </div>
+
+                    <!-- Dua Tombol Kapsul Berdampingan: Rincian Jasa & Pesan Sekarang -->
+                    <div class="popout-actions-row">
+                      <button type="button" id="popout-btn-detail" class="popout-btn-outline">Rincian Jasa</button>
+                      <button type="button" id="popout-btn-order" class="popout-btn-solid">Pesan Sekarang</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- OVERLAY CENTANG HIJAU BESAR MELAYANG (SAAT DITEKAN 'C' ATAU KOREOGRAFI) -->
+              <div id="floating-check-overlay" class="floating-check-overlay" aria-hidden="true">
+                <div class="floating-check-card">
+                  <div class="floating-check-icon">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </div>
+                  <strong>Pesanan Terkonfirmasi!</strong>
+                  <span>Dana Diamankan di Smart Escrow Servia</span>
+                </div>
+              </div>
+
+              <!-- KURSOR PANAH PUTIH BERTEPI HITAM TAJAM -->
+              <div id="virtual-cursor" class="virtual-cursor" aria-hidden="true">
+                <svg width="34" height="38" viewBox="0 0 34 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5 3L29 18.5L17.5 21.5L23 33L18 35.5L12.5 24L5 30V3Z" fill="#FFFFFF" stroke="#10241B" stroke-width="2.6" stroke-linejoin="round"/>
+                </svg>
+                <span class="cursor-click-ripple" id="cursor-ripple"></span>
+              </div>
+
+              <!-- BILAH NAVIGASI BAWAH (BOTTOM NAVIGATION BAR 5 MENU BAHASA INDONESIA) -->
+              <nav id="app-bottom-nav" class="app-bottom-nav" aria-label="Navigasi Bawah Aplikasi Servia">
+                <button type="button" class="bnav-item active" data-nav-screen="1">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  </svg>
+                  <span>Beranda</span>
+                </button>
+
+                <button type="button" class="bnav-item" data-nav-screen="2">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                  </svg>
+                  <span>Kategori</span>
+                </button>
+
+                <button type="button" class="bnav-item bnav-center-ai" data-nav-screen="5" aria-label="Tanya AI Concierge">
+                  <div class="bnav-ai-orb">
+                    <div class="bnav-ai-logo-box">
+                      <img src="/logo.png" alt="Tanya AI" class="servia-symbol-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo.png';}">
+                    </div>
+                  </div>
+                  <span>Tanya AI</span>
+                </button>
+
+                <button type="button" class="bnav-item" data-nav-screen="6">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                  </svg>
+                  <span>Pesanan</span>
+                </button>
+
+                <button type="button" class="bnav-item" data-nav-screen="4">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  <span>Profil</span>
+                </button>
+              </nav>
+
+              <!-- Home Indicator Bar iOS -->
+              <div class="ios-home-indicator" aria-hidden="true"></div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BUMPER PENUTUP BERSIH (TOMBOL 'B') -->
+    <div id="closing-bumper" class="closing-bumper" hidden>
+      <div class="closing-bumper-inner">
+        <video id="closing-bumper-video" class="closing-bumper-video" muted playsinline preload="auto">
+          <source src="/video1.mp4" type="video/mp4">
+          <source src="../video1.mp4" type="video/mp4">
+        </video>
+        <div class="closing-bumper-fallback" id="closing-bumper-static">
+          <img src="/logo_with_text.png" alt="Servia: Platform layanan serbaguna" class="closing-logo-img lockup-light" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo_with_text.png';}">
+          <img src="/assets/logo-with-text-dark.png" alt="Servia: Platform layanan serbaguna" class="closing-logo-img lockup-dark" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/logo-with-text-dark.png';}">
+        </div>
+      </div>
+      <button type="button" id="close-bumper-btn" class="close-bumper-btn">Tutup Bumper (B)</button>
+    </div>
+  </main>
+
+  <script src="/ui-showcase/icons.js" onerror="var s=document.createElement('script');s.src='icons.js';document.body.appendChild(s);"></script>
+  <script src="/ui-showcase/app.js" onerror="var s=document.createElement('script');s.src='app.js';document.body.appendChild(s);"></script>
+</body>
+</html>

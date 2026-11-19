@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<!-- Made by Hideo Kojima, for Servia -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servia: Platform Layanan Serbaguna di Karawang (Segera Hadir)</title>
+  <meta name="description" content="Satu aplikasi untuk semua kebutuhan harianmu di Karawang: langganan katering makan siang kantor KIIC, bimbingan olah data skripsi, servis elektronik, dan ART harian.">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="ccbot" content="nofollow, noindex">
+  <meta name="gptbot" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/coming-soon/styles.css?v=20261025e" onerror="this.onerror=null;this.href='styles.css?v=20261025e';">
+</head>
+<body>
+
+  <!-- BUMPER LOGO REVEAL OVERLAY -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Bumper Pembuka Logo Servia" onclick="if(event.target===this&&window.__dismissServiaIntro){window.__dismissServiaIntro();}">
+    <div class="intro-modal-card">
+      <div class="intro-top-bar">
+        <div class="intro-brand-pill">
+          <img src="/logo.png" alt="Simbol Servia" width="20" height="20" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo.png';}">
+          <span>Servia • Peluncuran Perdana Karawang</span>
+        </div>
+        <span class="intro-esc-hint">Tekan ESC untuk melewati</span>
+      </div>
+      <div class="intro-stage">
+        <video id="intro-video" class="intro-video" autoplay muted playsinline preload="metadata" poster="/logo_with_text.png">
+          <source src="/video1.mp4" type="video/mp4">
+          <source src="../video1.mp4" type="video/mp4">
+        </video>
+        <div id="intro-fallback" class="intro-fallback" hidden>
+          <div class="servia-lockup-wrap intro-fallback-wrap">
+            <img src="/logo_with_text.png" alt="Logo Servia" class="servia-lockup-img lockup-light" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo_with_text.png';}">
+            <img src="/assets/logo-with-text-dark.png" alt="Logo Servia" class="servia-lockup-img lockup-dark" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/logo-with-text-dark.png';}">
+          </div>
+        </div>
+      </div>
+      <div class="intro-controls">
+        <div class="intro-progress-wrap" aria-hidden="true">
+          <div id="intro-progress-bar" class="intro-progress-bar"></div>
+        </div>
+        <button type="button" id="skip-intro-btn" class="skip-intro-btn" aria-label="Lewati Intro Video" onclick="if(window.__dismissServiaIntro){window.__dismissServiaIntro();}">
+          <span>Lewati Intro</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 4 15 12 5 20 5 4"></polygon>
+            <line x1="19" y1="5" x2="19" y2="19"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      window.__dismissServiaIntro = function () {
+        var ov = document.getElementById('intro-overlay');
+        var vd = document.getElementById('intro-video');
+        if (ov) {
+          ov.classList.add('is-hidden');
+          ov.hidden = true;
+          ov.style.display = 'none';
+        }
+        if (vd && !vd.paused) {
+          try { vd.pause(); } catch (e) {}
+        }
+        try { sessionStorage.setItem('servia_intro_seen', '1'); } catch (e) {}
+      };
+      try {
+        if (sessionStorage.getItem('servia_intro_seen') === '1') {
+          window.__dismissServiaIntro();
+        }
+      } catch (e) {}
+      setTimeout(function () {
+        var vd = document.getElementById('intro-video');
+        if (!vd || vd.paused || vd.currentTime < 0.05) {
+          if (window.__dismissServiaIntro) window.__dismissServiaIntro();
+        }
+      }, 2000);
+      setTimeout(function () {
+        if (window.__dismissServiaIntro) window.__dismissServiaIntro();
+      }, 8500);
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' || ev.key === ' ' || ev.key === 'Enter') {
+          var ov = document.getElementById('intro-overlay');
+          if (ov && !ov.hidden && ov.style.display !== 'none') {
+            window.__dismissServiaIntro();
+          }
+        }
+      });
+    })();
+  </script>
+
+  <!-- STICKY GLASSMORPHISM NAVBAR -->
+  <header class="site-header" id="top">
+    <div class="container navbar-inner">
+      <div class="navbar-left">
+        <a href="#top" class="brand-link" aria-label="Beranda Servia">
+          <div class="servia-lockup-wrap nav-brand-wrap">
+            <img src="/logo_with_text.png" alt="Logo Servia" class="servia-lockup-img lockup-light" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo_with_text.png';}">
+            <img src="/assets/logo-with-text-dark.png" alt="Logo Servia" class="servia-lockup-img lockup-dark" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/logo-with-text-dark.png';}">
+          </div>
+        </a>
+      </div>
+
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <a href="#layanan-utama" class="nav-link">Layanan</a>
+        <a href="#cuplikan-aplikasi" class="nav-link">Cara Pesan</a>
+        <a href="#filosofi-logo" class="nav-link">Tentang Servia</a>
+        <a href="#keamanan" class="nav-link">Jaminan Aman</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <button type="button" id="replay-bumper-btn" class="btn-icon-subtle" title="Putar Ulang Bumper Logo Servia" aria-label="Putar Ulang Bumper Logo Servia">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </button>
+        <button type="button" id="theme-toggle-btn" class="btn-icon-subtle btn-theme-toggle" title="Ganti Tema (Otomatis / Terang / Gelap)" aria-label="Ganti Tema Tampilan">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+        </button>
+        <a href="https://www.youtube.com/watch?v=QDia3e12czc" class="btn-nav-notify rickroll-trigger" data-source="navbar">
+          <svg class="bell-nav-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span>Be Notified</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-bg-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <!-- Kolom Kiri: Value Proposition & Akses Awal -->
+        <div class="hero-left">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Kenalan dengan Servia • Aplikasi Palugada untuk Warga Karawang</span>
+          </div>
+
+          <h1 class="hero-title">Satu Aplikasi untuk Semua <em class="serif-accent">Kebutuhan Harianmu</em> di <span class="gold-accent">Karawang.</span></h1>
+
+          <p class="hero-subtitle">
+            Mulai dari langganan katering makan siang kantor di kawasan industri KIIC tanpa ongkir harian, bimbingan olah data skripsi bersama mentor terverifikasi, hingga panggilan teknisi servis elektronik dan asisten rumah tangga.
+          </p>
+
+          <!-- Panel Akses Awal & Tombol Raksasa Be Notified -->
+          <div class="early-access-panel" id="early-access-panel">
+            <form id="notify-form" class="notify-form" action="https://www.youtube.com/watch?v=QDia3e12czc" method="get" novalidate>
+              <div class="input-row">
+                <label for="user-contact" class="sr-only">Email atau nomor WhatsApp (opsional)</label>
+                <div class="input-field-wrap">
+                  <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  <input
+                    type="text"
+                    id="user-contact"
+                    name="contact"
+                    class="notify-input"
+                    placeholder="Email atau nomor WhatsApp (opsional)"
+                    autocomplete="off"
+                  >
+                </div>
+              </div>
+
+              <!-- SATU TOMBOL RAKSASA MENCOLOK "BE NOTIFIED" -->
+              <a
+                href="https://www.youtube.com/watch?v=QDia3e12czc"
+                id="giant-be-notified-btn"
+                class="btn-giant-standout rickroll-trigger"
+                data-source="hero-giant"
+                role="button"
+              >
+                <span class="btn-icon-swing" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                  </svg>
+                </span>
+                <span class="btn-standout-text">BE NOTIFIED (Ambil Kuota Early Bird &amp; Gratis Biaya Layanan!)</span>
+                <span class="btn-arrow" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </form>
+
+            <!-- 3 Poin Spesifikasi Nyata Sejajar -->
+            <div class="hero-specs-row">
+              <div class="spec-point">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D935E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                <span>Dapur Berizin SLHS</span>
+              </div>
+              <div class="spec-point">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D935E" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Rekening Bersama Smart Escrow</span>
+              </div>
+              <div class="spec-point">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>Respon Helpdesk &lt; 5 Menit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan Hero: Ringkasan Layanan Utama Servia -->
+        <aside class="hero-right hero-3d-perspective" aria-label="Layanan Populer Servia">
+          <div class="showcase-main-card" id="hero-3d-card">
+            <div class="showcase-header">
+              <div class="servia-lockup-wrap showcase-brand-lockup">
+                <img src="/logo_with_text.png" alt="Logo Servia" class="servia-lockup-img lockup-light" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo_with_text.png';}">
+                <img src="/assets/logo-with-text-dark.png" alt="Logo Servia" class="servia-lockup-img lockup-dark" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/logo-with-text-dark.png';}">
+              </div>
+              <span class="palugada-badge">Pilihan Populer di Karawang</span>
+            </div>
+
+            <div class="showcase-services-list">
+              <!-- Layanan 1: Katering KIIC -->
+              <div class="featured-service-row">
+                <div class="service-row-head">
+                  <div class="service-name-wrap">
+                    <span class="service-icon-box bg-emerald">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#136F47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                        <path d="M7 2v20"></path>
+                        <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 class="service-row-title">Katering Kantor KIIC Terjadwal</h3>
+                      <span class="service-row-sub">5 Hari Kerja (Senin s.d. Jumat) • Dapur Berizin SLHS</span>
+                    </div>
+                  </div>
+                  <div class="service-price-box">
+                    <span class="price-main">Rp125.000</span>
+                    <span class="price-unit">/ pekan</span>
+                  </div>
+                </div>
+                <div class="service-specs-table">
+                  <div class="spec-cell">
+                    <span class="spec-k">Porsi</span>
+                    <span class="spec-v">Rp25.000 / porsi</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">Biaya Layanan</span>
+                    <span class="spec-v">Rp2.000 / pekan</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">Tiba di Lobi</span>
+                    <span class="spec-v">11.15 s.d. 11.40 WIB</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">Fitur Jeda</span>
+                    <span class="spec-v">H-1 Otomatis Saldo</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Layanan 2: Bimbingan Akademik -->
+              <div class="featured-service-row">
+                <div class="service-row-head">
+                  <div class="service-name-wrap">
+                    <span class="service-icon-box bg-orange">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 class="service-row-title">Mentoring Akademik &amp; Riset</h3>
+                      <span class="service-row-sub">Python, R, SPSS • Dana Aman di Smart Milestone Escrow</span>
+                    </div>
+                  </div>
+                  <div class="service-price-box">
+                    <span class="price-main">Rp250.000</span>
+                    <span class="price-unit">/ modul</span>
+                  </div>
+                </div>
+                <div class="service-specs-table">
+                  <div class="spec-cell">
+                    <span class="spec-k">Mentoring</span>
+                    <span class="spec-v">120 Menit Live 1-on-1</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">Pendampingan</span>
+                    <span class="spec-v">7 Hari Revisi</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">Standar Mentor</span>
+                    <span class="spec-v">Cumlaude IPK min. 3.50</span>
+                  </div>
+                  <div class="spec-cell">
+                    <span class="spec-k">Garansi Dana</span>
+                    <span class="spec-v">Milestone Escrow</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Baris spesifikasi operasional nyata Servia -->
+            <div class="validation-metrics-bar">
+              <div class="metric-item">
+                <span class="metric-num">11.15 WIB</span>
+                <span class="metric-label">Jaminan Tiba di Lobi KIIC</span>
+              </div>
+              <div class="metric-divider" aria-hidden="true"></div>
+              <div class="metric-item">
+                <span class="metric-num">Rp0 Ongkir</span>
+                <span class="metric-label">Pengantaran Kolektif Kantor</span>
+              </div>
+              <div class="metric-divider" aria-hidden="true"></div>
+              <div class="metric-item">
+                <span class="metric-num">&lt; 5 Menit</span>
+                <span class="metric-label">Respon Helpdesk Karawang</span>
+              </div>
+            </div>
+
+            <div class="showcase-card-footer">
+              <span class="status-indicator-dot" aria-hidden="true"></span>
+              <span>Ketersediaan rute perdana: KIIC, Telukjambe, Galuh Mas, dan UNSIKA.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SEKSI MEMPERKENALKAN APA ITU SERVIA -->
+    <section id="apa-itu-servia" class="about-servia-section">
+      <div class="container">
+        <div class="about-servia-card">
+          <div class="about-servia-header">
+            <span class="section-eyebrow">Mengenal Servia Lebih Dekat</span>
+            <h2 class="section-title">Apa Itu <em class="serif-accent">Servia</em>?</h2>
+            <p class="about-servia-lead">
+              <strong>Servia</strong> adalah platform <em>marketplace</em> jasa dua arah (<em>two-sided service marketplace</em>) berkonsep <strong>Palugada</strong> (<em>&quot;Apa lu mau, gue ada&quot;</em>) yang mempertemukan pengguna dengan penyedia jasa lokal maupun digital terverifikasi dalam satu aplikasi serbaguna untuk menyelesaikan segala urusan harian, mulai dari kebutuhan rutin, teknis, hingga mendesak.
+            </p>
+          </div>
+
+          <div class="about-servia-columns">
+            <div class="about-servia-narrative">
+              <h3 class="about-sub-heading">Jalan Pintas Kebutuhan Harian Tanpa Drama</h3>
+              <p>
+                Servia hadir sebagai jalan pintas kebutuhan harian yang menghilangkan drama pencarian tukang manual dan tembak harga sepihak melalui ekosistem layanan terpadu:
+              </p>
+              <ul class="about-servia-list">
+                <li>
+                  <strong>Langganan Katering Makan Siang Mingguan Terjadwal (Bebas Ongkir Harian):</strong>
+                  Pengiriman kolektif ke titik kumpul <em>drop-point</em> tepat sebelum jam istirahat dimulai, jaminan dapur mitra berizin higienis <strong>SLHS</strong>, serta fitur <strong>jeda langganan H-1</strong> yang otomatis mengembalikan kuota makan siang menjadi saldo.
+                </li>
+                <li>
+                  <strong>Bimbingan Akademik &amp; Olah Data Privat <em>Peer-to-Peer</em>:</strong>
+                  Pendampingan bersama mentor terverifikasi dengan tarif transparan per modul yang sudah mencakup sesi bimbingan langsung dan masa revisi.
+                </li>
+                <li>
+                  <strong>Teknisi Servis Elektronik, ART Harian, Kurir Lokal &amp; Jastip:</strong>
+                  Panggilan cuci AC, perbaikan laptop, PC, dan gawai dengan estimasi durasi pengerjaan (SLA) dan harga terkunci sejak awal, asisten rumah tangga (ART) harian untuk bersih kos dan cuci gosok, hingga kurir lokal, antar-jemput, dan jasa titip beli.
+                </li>
+              </ul>
+            </div>
+
+            <div class="about-servia-narrative about-servia-differentiators">
+              <h3 class="about-sub-heading">Fitur Pembeda Utama &amp; Keamanan Berlapis</h3>
+              <p>
+                Seluruh ekosistem Servia diperkuat oleh teknologi pencocokan pintar dan perlindungan transaksi menyeluruh bagi pengguna maupun mitra:
+              </p>
+              <div class="about-diff-grid">
+                <div class="about-diff-item">
+                  <strong>Servia AI Concierge Chatbot</strong>
+                  <span>Cukup mengobrol menceritakan kendala, lokasi, tenggat waktu, dan anggaran untuk mendapatkan rekomendasi mitra paling akurat.</span>
+                </div>
+                <div class="about-diff-item">
+                  <strong>Filter Layanan Online &amp; Offline</strong>
+                  <span>Pemisah jelas antara layanan digital/jarak jauh dan layanan panggilan langsung ke lokasi tempat tinggal atau kantor.</span>
+                </div>
+                <div class="about-diff-item">
+                  <strong>Rekening Bersama (Smart Milestone Escrow)</strong>
+                  <span>Menahan dana pembayaran secara aman hingga seluruh tahapan pekerjaan atau pengantaran tuntas.</span>
+                </div>
+                <div class="about-diff-item">
+                  <strong>Privasi Data, Dual-Track KYC &amp; Trust Score (0 s.d. 100%)</strong>
+                  <span>Penyamaran data pribadi sebelum transaksi disepakati, verifikasi identitas berlapis, serta indikator skor kepercayaan mitra.</span>
+                </div>
+              </div>
+              <div class="about-karawang-footnote">
+                Diluncurkan perdana untuk pasar <strong>Kabupaten Karawang</strong> (koridor kawasan industri <strong>KIIC, Telukjambe, Galuh Mas, dan UNSIKA</strong>) sebelum dibuka secara luas bagi publik dan mitra UMKM.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKSI EKSPLORASI LAYANAN (BENTO GRID 2x2) -->
+    <section id="layanan-utama" class="services-section">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-eyebrow">Apa Saja yang Bisa Kamu Pesan?</span>
+            <h2 class="section-title">Satu Aplikasi untuk Urusan <em class="serif-accent">Kantor, Kampus, dan Rumah</em></h2>
+          </div>
+          <p class="section-lead">
+            Tidak perlu lagi menyimpan puluhan nomor katering, mentor, atau tukang servis di ponselmu. Di Servia, semua mitra lokal Karawang sudah terverifikasi dan siap dipesan dengan tarif jelas di awal.
+          </p>
+        </div>
+
+        <!-- Filter Tab Bento -->
+        <div class="bento-filter-bar" role="tablist" aria-label="Filter Kategori Layanan Servia">
+          <button type="button" class="bento-tab active" data-filter="all" role="tab" aria-selected="true">Semua Layanan (4)</button>
+          <button type="button" class="bento-tab" data-filter="katering" role="tab" aria-selected="false">Katering Kantor KIIC</button>
+          <button type="button" class="bento-tab" data-filter="akademik" role="tab" aria-selected="false">Bimbingan Skripsi &amp; Data</button>
+          <button type="button" class="bento-tab" data-filter="palugada" role="tab" aria-selected="false">Jasa Harian Palugada</button>
+          <button type="button" class="bento-tab" data-filter="ai-keamanan" role="tab" aria-selected="false">AI Concierge &amp; Keamanan</button>
+        </div>
+
+        <!-- BENTO GRID 2x2 -->
+        <div class="bento-grid">
+          <!-- BENTO 1: KATERING KANTOR & MINGGUAN TERJADWAL -->
+          <article class="bento-card" data-category="katering">
+            <div class="bento-card-top">
+              <div class="bento-badges">
+                <span class="badge-solid-green">Katering Kantor Terjadwal</span>
+                <span class="badge-outline-green">Sertifikat Resmi SLHS</span>
+              </div>
+              <span class="bento-price-tag">Rp125.000 <small>/ pekan (5 hari)</small></span>
+            </div>
+
+            <h3 class="bento-title">Katering Kantor &amp; Mingguan Terjadwal</h3>
+            <p class="bento-desc">
+              Solusi makan siang tepat waktu bagi staf operasional dan karyawan di Kawasan Industri KIIC. Menu bergizi seimbang dimasak oleh dapur UMKM mitra bersertifikat higienis SLHS dan diantar serentak tanpa ongkir harian.
+            </p>
+
+            <div class="bento-feature-list">
+              <div class="bento-feature-item">
+                <div class="feature-check" aria-hidden="true">✓</div>
+                <div>
+                  <strong>Pengantaran Terkonsolidasi:</strong>
+                  Pesanan tiba di lobi gedung kantor atau pos satpam pukul <strong>11.15 s.d. 11.40 WIB</strong> sebelum jam istirahat dimulai.
+                </div>
+              </div>
+              <div class="bento-feature-item">
+                <div class="feature-check" aria-hidden="true">✓</div>
+                <div>
+                  <strong>Transparansi Biaya:</strong>
+                  Paket 5 hari kerja Rp125.000 (Rp25.000/porsi) ditambah biaya layanan Rp2.000/pekan. Bebas biaya kirim ojek online harian.
+                </div>
+              </div>
+            </div>
+
+            <!-- Widget Interaktif Pengaturan Jeda H-1 -->
+            <div class="mini-simulator-box">
+              <div class="sim-head">
+                <span class="sim-title">Cuti atau Rapat di Luar Kantor? Jeda Katering Kapan Saja</span>
+                <span class="sim-sub">Klik hari liburmu untuk melihat jatah makan siang yang otomatis disimpan ke pekan berikutnya</span>
+              </div>
+              <div class="sim-days-row" role="group" aria-label="Pilih hari langganan katering">
+                <button type="button" class="day-chip active" data-day="Senin">Senin • Aktif</button>
+                <button type="button" class="day-chip active" data-day="Selasa">Selasa • Aktif</button>
+                <button type="button" class="day-chip active" data-day="Rabu">Rabu • Aktif</button>
+                <button type="button" class="day-chip paused" data-day="Kamis">Kamis • Dijeda</button>
+                <button type="button" class="day-chip active" data-day="Jumat">Jumat • Aktif</button>
+              </div>
+              <p class="sim-status-text" id="catering-sim-output">
+                Pengantaran hari <strong>Kamis</strong> dijeda sebelum pukul 19.00 WIB H-1. Saldo <strong>Rp25.000 (1 hari)</strong> otomatis disimpan menjadi perpanjangan paket minggu depan tanpa hangus dan tanpa denda.
+              </p>
+            </div>
+          </article>
+
+          <!-- BENTO 2: BIMBINGAN AKADEMIK & OLAH DATA PEER-TO-PEER -->
+          <article class="bento-card" data-category="akademik">
+            <div class="bento-card-top">
+              <div class="bento-badges">
+                <span class="badge-solid-orange">Mentoring Akademik &amp; Riset</span>
+                <span class="badge-outline-green">IPK Mentor Min. 3.50</span>
+              </div>
+              <span class="bento-price-tag">Rp250.000 <small>/ modul</small></span>
+            </div>
+
+            <h3 class="bento-title">Bimbingan Akademik &amp; Olah Data Skripsi (Anti-Joki)</h3>
+            <p class="bento-desc">
+              Pendampingan metodologi penelitian, analisis data statistik, dan debugging kode program skripsi bersama alumni cumlaude terverifikasi bagi mahasiswa tingkat akhir di UNSIKA dan UBP Karawang.
+            </p>
+
+            <div class="bento-feature-list">
+              <div class="bento-feature-item">
+                <div class="feature-check feature-check-orange" aria-hidden="true">✓</div>
+                <div>
+                  <strong>Cakupan Bimbingan Intensif:</strong>
+                  <strong>120 menit mentoring privat 1-on-1</strong> (tatap muka atau daring) ditambah <strong>7 hari masa pendampingan revisi</strong> dan tanya jawab via chat.
+                </div>
+              </div>
+              <div class="bento-feature-item">
+                <div class="feature-check feature-check-orange" aria-hidden="true">✓</div>
+                <div>
+                  <strong>Pakta Integritas Akademik:</strong>
+                  Mentor membimbing pemahaman konsep dan logika olah data secara mandiri, berpegang teguh pada etika bebas pembuatan karya curang (anti-joki).
+                </div>
+              </div>
+            </div>
+
+            <!-- Indikator 4 Tahap Smart Milestone Escrow -->
+            <div class="escrow-indicator-box">
+              <span class="escrow-box-title">Tahapan Proteksi Rekening Bersama (Smart Escrow):</span>
+              <span class="escrow-box-sub">Alur pengamanan dana bimbingan</span>
+              <div class="escrow-stepper-row" aria-label="Alur 4 Tahap Smart Milestone Escrow">
+                <div class="escrow-node done">
+                  <span class="node-num">1</span>
+                  <span class="node-text">Deposit Dana</span>
+                </div>
+                <div class="escrow-node-line done" aria-hidden="true"></div>
+                <div class="escrow-node done">
+                  <span class="node-num">2</span>
+                  <span class="node-text">120 Menit Mentoring</span>
+                </div>
+                <div class="escrow-node-line active" aria-hidden="true"></div>
+                <div class="escrow-node active">
+                  <span class="node-num">3</span>
+                  <span class="node-text">7 Hari Revisi</span>
+                </div>
+                <div class="escrow-node-line" aria-hidden="true"></div>
+                <div class="escrow-node">
+                  <span class="node-num">4</span>
+                  <span class="node-text">Konfirmasi &amp; Cair</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- BENTO 3: JASA HARIAN SERBAGUNA (KONSEP PALUGADA) -->
+          <article class="bento-card" data-category="palugada">
+            <div class="bento-card-top">
+              <div class="bento-badges">
+                <span class="badge-solid-green">Ekosistem Multi-Jasa</span>
+                <span class="badge-outline-green">Harga Terkunci di Awal</span>
+              </div>
+              <span class="bento-price-tag">Mulai Rp50.000</span>
+            </div>
+
+            <h3 class="bento-title">Jasa Harian Serbaguna (Konsep Palugada)</h3>
+            <p class="bento-desc">
+              Panggil teknisi dan pekerja harian lokal Karawang langsung ke tempat tinggal, kontrakan, kamar kos, atau unit kantor dengan standar kerja jelas dan garansi pengerjaan.
+            </p>
+
+            <div class="palugada-service-list">
+              <div class="palugada-card-item">
+                <div class="palugada-item-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#136F47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                  </svg>
+                </div>
+                <div class="palugada-item-content">
+                  <div class="palugada-item-head">
+                    <h4>Servis AC &amp; Reparasi Elektronik</h4>
+                    <span class="palugada-item-price">Mulai Rp50.000</span>
+                  </div>
+                  <p>Cuci AC, perbaikan mesin, laptop, dan perangkat rumah dengan respon pengerjaan cepat serta garansi perbaikan 14 hari.</p>
+                </div>
+              </div>
+
+              <div class="palugada-card-item">
+                <div class="palugada-item-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#136F47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                  </svg>
+                </div>
+                <div class="palugada-item-content">
+                  <div class="palugada-item-head">
+                    <h4>Asisten Rumah Tangga (ART) &amp; Cuci Gosok</h4>
+                    <span class="palugada-item-price">Rp65.000 / kunjungan</span>
+                  </div>
+                  <p>Pembersihan kamar kos, rumah, dan setrika pakaian harian bersama pekerja beridentitas KYC aktif dan verifikasi domisili.</p>
+                </div>
+              </div>
+
+              <div class="palugada-card-item">
+                <div class="palugada-item-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="1" y="3" width="15" height="13"></rect>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                  </svg>
+                </div>
+                <div class="palugada-item-content">
+                  <div class="palugada-item-head">
+                    <h4>Kurir Lokal &amp; Jastip Kebutuhan</h4>
+                    <span class="palugada-item-price">Tarif Jelas di Awal</span>
+                  </div>
+                  <p>Pengiriman paket instan antartitik di Karawang, antar dokumen kantor penting, hingga titip beli kebutuhan darurat.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- BENTO 4: ASISTEN PENCARI JASA AI & KEAMANAN BERLAPIS -->
+          <article class="bento-card" id="keamanan" data-category="ai-keamanan">
+            <div class="bento-card-top">
+              <div class="bento-badges">
+                <span class="badge-solid-green">Servia AI Concierge</span>
+                <span class="badge-outline-green">Dual-Track KYC &amp; Privasi</span>
+              </div>
+              <span class="bento-price-tag">Trust Score 0 s.d. 100%</span>
+            </div>
+
+            <h3 class="bento-title">Asisten Pencari Jasa AI &amp; Keamanan Berlapis</h3>
+            <p class="bento-desc">
+              Sampaikan kebutuhanmu lewat bahasa santai sehari-hari di Servia AI Concierge. Sistem mencocokkan kriteria lokasi, waktu, dan anggaran dengan mitra penyedia jasa berstatus valid.
+            </p>
+
+            <div class="security-pillars-grid">
+              <div class="security-pillar-box">
+                <span class="pillar-label">Mode Fleksibel</span>
+                <h4>Filter Online vs Offline</h4>
+                <p>Pilih jasa daring (konsultasi skripsi) atau panggilan tatap muka ke lokasi (katering, servis AC, ART).</p>
+              </div>
+
+              <div class="security-pillar-box">
+                <span class="pillar-label">Perlindungan Kontak</span>
+                <h4>Privasi Nomor &amp; Alamat</h4>
+                <p>Nomor WhatsApp dan titik alamat disamarkan otomatis sampai transaksi dikonfirmasi oleh kedua pihak.</p>
+              </div>
+
+              <div class="security-pillar-box">
+                <span class="pillar-label">Verifikasi Dua Jalur</span>
+                <h4>Dual-Track KYC Mitra</h4>
+                <p>Pemeriksaan identitas KTP dan foto wajah, ditambah sertifikasi SLHS dapur katering dan transkrip nilai mentor.</p>
+              </div>
+
+              <div class="security-pillar-box">
+                <span class="pillar-label">Reputasi Terukur</span>
+                <h4>Seller Trust Score (0 s.d. 100%)</h4>
+                <p>Dihitung transparan dari ketepatan waktu pengantaran, bukti foto penyelesaian kerja, dan ulasan pelanggan.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKSI CARA MEMESAN LAYANAN DI SERVIA -->
+    <section id="cuplikan-aplikasi" class="showcase-section">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-eyebrow">Mudahnya Bereskan Urusan Harian</span>
+            <h2 class="section-title">Cara Memesan Layanan <em class="serif-accent">di Servia</em></h2>
+          </div>
+          <p class="section-lead">
+            Mulai dari pesan makan siang untuk satu lantai kantor di KIIC hingga panggil teknisi AC ke kamar kos di Telukjambe, semuanya beres dalam tiga langkah sederhana.
+          </p>
+        </div>
+
+        <div class="video-showcase-layout">
+          <!-- Ilustrasi Aplikasi Servia -->
+          <div class="video-stage-card cs-3d-showcase-card">
+            <div class="video-frame-topbar">
+              <span class="video-frame-title">Tampilan Aplikasi Mobile Servia</span>
+              <span class="video-badge-live" id="cs-3d-status-badge">1. Pilih Layanan</span>
+            </div>
+
+            <!-- Kanvas Perspektif 3D -->
+            <div class="cs-3d-stage" id="cs-3d-stage" data-scene="1" aria-label="Visualisasi 3D Aplikasi Servia">
+              <div class="cs-3d-ambient-halo" aria-hidden="true"></div>
+              <div class="cs-3d-floor-grid" aria-hidden="true"></div>
+
+              <!-- 4 Ikon Squircle 3D Melayang di Sekitar Ponsel -->
+              <div class="cs-3d-orb cs-orb-tl" data-scene-trigger="1" title="Katering Harian & Mingguan SLHS">
+                <div class="cs-orb-icon">
+                  <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#csOrbCat)"/>
+                    <path d="M18 34C18 25.16 24.27 18 32 18C39.73 18 46 25.16 46 34H18Z" fill="#FFFFFF"/>
+                    <circle cx="32" cy="15" r="3" fill="#FDE68A"/>
+                    <rect x="15" y="34" width="34" height="5" rx="2.5" fill="#FDE68A"/>
+                    <path d="M20 40H44L41 47C40.2 48.8 38.5 50 36.5 50H27.5C25.5 50 23.8 48.8 23 47L20 40Z" fill="#FFFFFF"/>
+                    <defs>
+                      <linearGradient id="csOrbCat" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#34D399"/><stop offset="1" stop-color="#136F47"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <div class="cs-orb-meta">
+                  <strong>Katering SLHS</strong>
+                  <span>Rp125.000 / pekan</span>
+                </div>
+              </div>
+
+              <div class="cs-3d-orb cs-orb-tr" data-scene-trigger="2" title="Pengantaran Kolektif KIIC">
+                <div class="cs-orb-icon">
+                  <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#csOrbKurir)"/>
+                    <rect x="14" y="24" width="13" height="11" rx="3" fill="#F47B20"/>
+                    <path d="M26 35H43L46 26H37L35 31H27V35Z" fill="#FFFFFF"/>
+                    <path d="M40 21H46C47.5 21 48.5 22.5 48 24L43 38H20C18 38 17 36.5 17 35C17 33 19 32 21 32H34L38 21Z" fill="#A7F3D0"/>
+                    <circle cx="22" cy="43" r="5.5" fill="#0F291E" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <circle cx="43" cy="43" r="5.5" fill="#0F291E" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <defs>
+                      <linearGradient id="csOrbKurir" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#29B373"/><stop offset="1" stop-color="#0D4F33"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <div class="cs-orb-meta">
+                  <strong>Drop-Point KIIC</strong>
+                  <span>Tiba 11.15 WIB</span>
+                </div>
+              </div>
+
+              <div class="cs-3d-orb cs-orb-bl" data-scene-trigger="3" title="Rekening Bersama Smart Escrow">
+                <div class="cs-orb-icon">
+                  <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#csOrbEscrow)"/>
+                    <path d="M32 14L48 20V31C48 41.5 41.1 49.8 32 53C22.9 49.8 16 41.5 16 31V20L32 14Z" fill="#FFFFFF"/>
+                    <path d="M26 33L30 37L39 27" stroke="#136F47" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                      <linearGradient id="csOrbEscrow" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#38BDF8"/><stop offset="1" stop-color="#1D935E"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <div class="cs-orb-meta">
+                  <strong>Smart Escrow</strong>
+                  <span>100% Dana Aman</span>
+                </div>
+              </div>
+
+              <div class="cs-3d-orb cs-orb-br" data-scene-trigger="2" title="Mentoring Skripsi & Olah Data">
+                <div class="cs-orb-icon">
+                  <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#csOrbMentor)"/>
+                    <path d="M32 16L50 25L32 34L14 25L32 16Z" fill="#FFFFFF"/>
+                    <path d="M21 29.5V39.5C21 43 26 46 32 46C38 46 43 43 43 39.5V29.5L32 35L21 29.5Z" fill="#FDE68A"/>
+                    <defs>
+                      <linearGradient id="csOrbMentor" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#FB923C"/><stop offset="1" stop-color="#EA580C"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <div class="cs-orb-meta">
+                  <strong>Mentor Cumlaude</strong>
+                  <span>Rp250.000 / modul</span>
+                </div>
+              </div>
+
+              <!-- Rig 3D iPhone 15 Pro -->
+              <div class="cs-3d-phone-rig" id="cs-3d-phone-rig">
+                <div class="cs-phone-shadow" aria-hidden="true"></div>
+                <div class="cs-phone-chassis">
+                  <div class="cs-phone-island" aria-hidden="true">
+                    <span class="cs-island-cam"></span>
+                  </div>
+
+                  <!-- Layar Aplikasi Servia 1:1 di Dalam iPhone 3D -->
+                  <div class="cs-phone-screen">
+                    <div class="cs-app-header">
+                      <div class="cs-app-toprow">
+                        <div class="cs-app-brand">
+                          <span class="cs-app-logo-box">
+                            <img src="/logo.png" alt="Servia" width="16" height="16" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo.png';}">
+                          </span>
+                          <div>
+                            <strong>Servia</strong>
+                            <small>Telukjambe Timur, Karawang ▾</small>
+                          </div>
+                        </div>
+                        <div class="cs-app-badges">
+                          <span class="cs-app-notif">1</span>
+                          <span class="cs-app-notif cs-notif-chat">20</span>
+                        </div>
+                      </div>
+                      <div class="cs-app-search">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#136F47" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <span>Cari katering KIIC, mentor skripsi, servis AC...</span>
+                      </div>
+                    </div>
+
+                    <!-- Banner Kembar Mini -->
+                    <div class="cs-app-banners">
+                      <div class="cs-mini-banner cs-b-emerald">
+                        <span class="cs-mb-tag">Katering KIIC</span>
+                        <strong>Paket 5 Hari</strong>
+                        <span class="cs-mb-pill">Rp125.000</span>
+                      </div>
+                      <div class="cs-mini-banner cs-b-mint">
+                        <span class="cs-mb-tag">ServiaPay Escrow</span>
+                        <strong>Rp 1.117.000</strong>
+                        <span class="cs-mb-pill">Rekening Aman</span>
+                      </div>
+                    </div>
+
+                    <!-- Grid 8 Ikon Squircle Custom SVG -->
+                    <div class="cs-app-grid8">
+                      <div class="cs-g8-item">
+                        <span class="cs-g8-ico g8-1">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 18h6M5 15l3-7h6l3 4h3"/></svg>
+                        </span>
+                        <small>Antar</small>
+                      </div>
+                      <div class="cs-g8-item active">
+                        <span class="cs-g8-ico g8-2">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 14a8 8 0 0 1 16 0H4z"/><line x1="2" y1="17" x2="22" y2="17"/><circle cx="12" cy="5" r="1.5"/></svg>
+                        </span>
+                        <small>Katering</small>
+                      </div>
+                      <div class="cs-g8-item">
+                        <span class="cs-g8-ico g8-3">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                        </span>
+                        <small>Jastip</small>
+                      </div>
+                      <div class="cs-g8-item">
+                        <span class="cs-g8-ico g8-4">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                        </span>
+                        <small>Escrow</small>
+                      </div>
+                      <div class="cs-g8-item">
+                        <span class="cs-g8-ico g8-5">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                        </span>
+                        <small>Mentor</small>
+                      </div>
+                      <div class="cs-g8-item">
+                        <span class="cs-g8-ico g8-6">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        </span>
+                        <small>Servis</small>
+                      </div>
+                      <div class="cs-g8-item">
+                        <span class="cs-g8-ico g8-7">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        </span>
+                        <small>ART</small>
+                      </div>
+                      <div class="cs-g8-item">
+                        <span class="cs-g8-ico g8-8">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </span>
+                        <small>Tagihan</small>
+                      </div>
+                    </div>
+
+                    <!-- Kartu Layanan di Dalam Layar -->
+                    <div class="cs-app-list">
+                      <div class="cs-app-item" data-scene-trigger="2">
+                        <div class="cs-item-head">
+                          <strong>Dapur Bu Siti Aminah</strong>
+                          <span class="cs-item-slhs">SLHS Resmi</span>
+                        </div>
+                        <p>Katering Mingguan KIIC (5 Hari) • Tiba 11.15 WIB</p>
+                        <div class="cs-item-foot">
+                          <strong>Rp125.000/pekan</strong>
+                          <span class="cs-item-cta">Pilih Paket →</span>
+                        </div>
+                      </div>
+                      <div class="cs-app-item" data-scene-trigger="2">
+                        <div class="cs-item-head">
+                          <strong>Fajar Pratama, S.Si.</strong>
+                          <span class="cs-item-slhs cs-item-orange">IPK 3.88</span>
+                        </div>
+                        <p>Mentoring Olah Data Skripsi (120 Menit + 7 Hari)</p>
+                        <div class="cs-item-foot">
+                          <strong>Rp250.000/modul</strong>
+                          <span class="cs-item-cta">Lihat Modul →</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Bottom Nav 5 Item -->
+                    <div class="cs-app-bnav">
+                      <span class="active">Beranda</span>
+                      <span>Kategori</span>
+                      <span class="cs-bnav-orb">
+                        <img src="/logo.png" alt="AI" width="14" height="14" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo.png';}">
+                      </span>
+                      <span>Pesanan</span>
+                      <span>Profil</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- LAYER 3D POP-OUT CARD (MELAYANG DI DEPAN LAYAR PONSEL PADA LANGKAH 02) -->
+                <div class="cs-3d-popout-card" id="cs-3d-popout">
+                  <div class="cs-popout-glass-plane" aria-hidden="true"></div>
+                  <div class="cs-popout-surface">
+                    <div class="cs-popout-top">
+                      <span class="cs-popout-badge">SLHS Terverifikasi • Tiba 11.15 WIB</span>
+                      <strong>Paket Katering Mingguan KIIC</strong>
+                      <span class="cs-popout-price">Rp125.000 / pekan (5 Hari Kerja)</span>
+                    </div>
+                    <div class="cs-popout-specs">
+                      <div><span>Titik Drop-Point:</span> <strong>Lobi Kantor KIIC (Rp0 Ongkir)</strong></div>
+                      <div><span>Fitur Jeda H-1:</span> <strong>Otomatis Simpan Saldo Rollover</strong></div>
+                    </div>
+                    <div class="cs-popout-slider-box">
+                      <div class="cs-slider-labels">
+                        <span>Durasi: <strong id="cs-popout-weeks-label">1 Pekan (5 Porsi)</strong></span>
+                        <strong id="cs-popout-total-label">Total: Rp127.000</strong>
+                      </div>
+                      <input type="range" id="cs-popout-range" min="1" max="4" value="1" aria-label="Pilih Durasi Pekan Katering">
+                    </div>
+                    <div class="cs-popout-actions">
+                      <button type="button" class="cs-btn-ghost" data-scene-trigger="1">Tutup</button>
+                      <button type="button" class="cs-btn-Order" data-scene-trigger="3">Pesan Sekarang ✓</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- LAYER 3D CENTANG HIJAU KONFIRMASI SMART ESCROW (MELAYANG PADA LANGKAH 03) -->
+                <div class="cs-3d-check-burst" id="cs-3d-check">
+                  <div class="cs-check-sphere">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="cs-check-caption">
+                    <strong>Pesanan Terkonfirmasi!</strong>
+                    <span>Dana Rp127.000 Diamankan di Smart Escrow Servia</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pilihan Langkah Pemesanan -->
+            <div class="video-custom-controls cs-3d-controls">
+              <div class="vid-timecode-pills" role="group" aria-label="Pilih Langkah Pemesanan">
+                <button type="button" class="vid-scene-btn active" data-scene-btn="1">1. Pilih Kebutuhan</button>
+                <button type="button" class="vid-scene-btn" data-scene-btn="2">2. Atur Jadwal &amp; Paket</button>
+                <button type="button" class="vid-scene-btn" data-scene-btn="3">3. Pesanan Dijamin Aman</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Langkah Pemesanan Layanan Servia -->
+          <div class="steps-interactive-col">
+            <div class="step-card active" data-step="1" data-scene-target="1" tabindex="0" role="button" aria-pressed="true">
+              <div class="step-number">01</div>
+              <div class="step-body">
+                <span class="step-time-tag">Langkah Pertama • Cari Layanan Terdekat</span>
+                <h3>Temukan Jasa yang Kamu Butuhkan di Sekitarmu</h3>
+                <p>
+                  Pilih langsung kebutuhan harianmu di beranda Servia, mulai dari katering kantor KIIC, mentor skripsi UNSIKA, servis AC, hingga ART harian, atau ceritakan kebutuhanmu ke Asisten Servia.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card" data-step="2" data-scene-target="2" tabindex="0" role="button" aria-pressed="false">
+              <div class="step-number">02</div>
+              <div class="step-body">
+                <span class="step-time-tag">Langkah Kedua • Harga Transparan di Awal</span>
+                <h3>Tentukan Jadwal Kedatangan &amp; Kunci Rincian Harga</h3>
+                <p>
+                  Atur sendiri durasi langganan katering mingguan, jadwal sesi bimbingan, atau jam kedatangan teknisi. Seluruh rincian biaya langsung terkunci di awal tanpa pungutan tambahan mendadak di lokasi.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card" data-step="3" data-scene-target="3" tabindex="0" role="button" aria-pressed="false">
+              <div class="step-number">03</div>
+              <div class="step-body">
+                <span class="step-time-tag">Langkah Ketiga • Jaminan Uang Aman</span>
+                <h3>Terima Layanan dengan Tenang &amp; Garansi Penuh</h3>
+                <p>
+                  Pembayaranmu disimpan sementara di Rekening Bersama Servia. Dana baru diteruskan ke mitra setelah makan siang tiba di lobi kantor pukul 11.15 WIB atau pekerjaan teknisi dan sesi bimbingan tuntas.
+                </p>
+              </div>
+            </div>
+
+            <div class="steps-cta-banner">
+              <div>
+                <strong>Siap menikmati kemudahan layanan harian di Karawang?</strong>
+                <p>Daftarkan kontakmu untuk mendapatkan akses prioritas dan bebas biaya layanan mingguan.</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=QDia3e12czc" class="btn-solid-emerald rickroll-trigger" data-source="steps-banner">Be Notified</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKSI CERITA & MAKNA DI BALIK SERVIA -->
+    <section id="filosofi-logo" class="philosophy-section">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-eyebrow">Kenali Servia Lebih Dekat</span>
+            <h2 class="section-title">Makna di Balik <em class="serif-accent">Nama &amp; Lambang</em> Servia</h2>
+          </div>
+          <div class="philosophy-header-actions">
+            <button type="button" id="open-poster-modal-btn" class="btn-poster-modal">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Lihat Poster Filosofi Servia</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="philosophy-intro">
+          Servia lahir dari semangat gotong royong dan konsep lokal Palugada ("Apa lu mau, gue ada"): menghubungkan warga Karawang yang sibuk dengan penyedia jasa tetangga sendiri yang jujur, terampil, dan terverifikasi.
+        </p>
+
+        <div class="philosophy-layout-grid">
+          <!-- SISI KIRI: KARTU CERITA IDENTITAS SERVIA -->
+          <div class="brand-anatomy-card">
+            <div class="anatomy-card-head">
+              <span class="anatomy-card-tag">Identitas Servia</span>
+              <span class="anatomy-version-pill">Karawang, Indonesia</span>
+            </div>
+
+            <!-- Lockup & Simbol Bersih -->
+            <div class="anatomy-visual-row">
+              <div class="anatomy-symbol-box">
+                <div class="servia-symbol-wrap anatomy-symbol-wrap">
+                  <img src="/logo.png" alt="Simbol S Servia" class="servia-symbol-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo.png';}">
+                </div>
+                <span class="anatomy-visual-caption">Simbol Inti S</span>
+              </div>
+              <div class="anatomy-lockup-box">
+                <div class="servia-lockup-wrap anatomy-lockup-wrap">
+                  <img src="/logo_with_text.png" alt="Logo Wordmark Servia" class="servia-lockup-img lockup-light" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo_with_text.png';}">
+                  <img src="/assets/logo-with-text-dark.png" alt="Logo Wordmark Servia" class="servia-lockup-img lockup-dark" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/logo-with-text-dark.png';}">
+                </div>
+                <span class="anatomy-visual-caption">Logo Lockup Servia</span>
+              </div>
+            </div>
+
+            <!-- Palet Warna Resmi -->
+            <div class="anatomy-palette-wrap">
+              <span class="palette-title">Palet Warna Resmi Servia:</span>
+              <div class="palette-swatches-grid">
+                <div class="swatch-item">
+                  <span class="swatch-color" style="background-color: #093522;"></span>
+                  <div class="swatch-info">
+                    <span class="swatch-name">Deep Forest</span>
+                    <span class="swatch-hex">#093522</span>
+                  </div>
+                </div>
+                <div class="swatch-item">
+                  <span class="swatch-color" style="background-color: #1D935E;"></span>
+                  <div class="swatch-info">
+                    <span class="swatch-name">Emerald Green</span>
+                    <span class="swatch-hex">#1D935E</span>
+                  </div>
+                </div>
+                <div class="swatch-item">
+                  <span class="swatch-color" style="background-color: #5AD696;"></span>
+                  <div class="swatch-info">
+                    <span class="swatch-name">Mint Accent</span>
+                    <span class="swatch-hex">#5AD696</span>
+                  </div>
+                </div>
+                <div class="swatch-item">
+                  <span class="swatch-color" style="background-color: #F47B20;"></span>
+                  <div class="swatch-info">
+                    <span class="swatch-name">Vibrant Orange</span>
+                    <span class="swatch-hex">#F47B20</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Spotlight Detail Elemen Aktif -->
+            <div class="anatomy-active-detail" id="anatomy-spotlight" aria-live="polite">
+              <div class="spotlight-badge" id="spotlight-num">Elemen 01 dari 08</div>
+              <h3 class="spotlight-heading" id="spotlight-title">Simbol S</h3>
+              <p class="spotlight-paragraph" id="spotlight-desc">Identitas utama Servia dan singkatan visual yang mudah diingat.</p>
+            </div>
+
+            <div class="anatomy-card-action">
+              <button type="button" id="trigger-poster-modal-btn" class="btn-poster-action">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span>Perbesar Panduan Identitas</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SISI KANAN: GRID 8 KARTU FILOSOFI LOGO -->
+          <div class="philosophy-cards-grid">
+            <button type="button" class="phil-card active" data-item="1" data-title="Simbol S" data-desc="Identitas utama Servia dan singkatan visual yang mudah diingat.">
+              <div class="phil-card-icon phil-icon-green">
+                <span class="phil-num">01</span>
+              </div>
+              <div class="phil-card-body">
+                <h3>Simbol S</h3>
+                <p>Identitas utama Servia dan singkatan visual yang mudah diingat.</p>
+              </div>
+            </button>
+
+            <button type="button" class="phil-card" data-item="2" data-title="Tiga Jalur Layanan" data-desc="Melambangkan berbagai jasa yang dapat ditemukan dalam satu platform.">
+              <div class="phil-card-icon phil-icon-green">
+                <span class="phil-num">02</span>
+              </div>
+              <div class="phil-card-body">
+                <h3>Tiga Jalur Layanan</h3>
+                <p>Melambangkan berbagai jasa yang dapat ditemukan dalam satu platform.</p>
+              </div>
+            </button>
+
+            <button type="button" class="phil-card" data-item="3" data-title="Pusat yang Menyatukan" data-desc="Menggambarkan Servia sebagai tempat bertemunya kebutuhan pengguna dan penyedia jasa.">
+              <div class="phil-card-icon phil-icon-dark">
+                <span class="phil-num">03</span>
+              </div>
+              <div class="phil-card-body">
+                <h3>Pusat yang Menyatukan</h3>
+                <p>Menggambarkan Servia sebagai tempat bertemunya kebutuhan pengguna dan penyedia jasa.</p>
+              </div>
+            </button>
+
+            <button type="button" class="phil-card" data-item="4" data-title="Tiga Node" data-desc="Melambangkan pilihan layanan yang saling terhubung dan dapat berkembang.">
+              <div class="phil-card-icon phil-icon-green">
+                <span class="phil-num">04</span>
+              </div>
+              <div class="phil-card-body">
+                <h3>Tiga Node</h3>
+                <p>Melambangkan pilihan layanan yang saling terhubung dan dapat berkembang.</p>
+              </div>
+            </button>
+
+            <button type="button" class="phil-card" data-item="5" data-title="Gradasi Hijau" data-desc="Melambangkan pertumbuhan, kepercayaan, dan solusi yang berkelanjutan.">
+              <div class="phil-card-icon phil-swatch-green" aria-hidden="true"></div>
+              <div class="phil-card-body">
+                <h3>Gradasi Hijau</h3>
+                <p>Melambangkan pertumbuhan, kepercayaan, dan solusi yang berkelanjutan.</p>
+              </div>
+            </button>
+
+            <button type="button" class="phil-card" data-item="6" data-title="Aksen Oren" data-desc="Melambangkan energi, keramahan, dan respons yang cepat.">
+              <div class="phil-card-icon phil-swatch-orange" aria-hidden="true"></div>
+              <div class="phil-card-body">
+                <h3>Aksen Oren</h3>
+                <p>Melambangkan energi, keramahan, dan respons yang cepat.</p>
+              </div>
+            </button>
+
+            <button type="button" class="phil-card" data-item="7" data-title="Wordmark Servia" data-desc="Menegaskan nama platform yang dekat, mudah diingat, dan mudah digunakan.">
+              <div class="phil-card-icon phil-wordmark-pill" aria-hidden="true">Servia</div>
+              <div class="phil-card-body">
+                <h3>Wordmark Servia</h3>
+                <p>Menegaskan nama platform yang dekat, mudah diingat, dan mudah digunakan.</p>
+              </div>
+            </button>
+
+            <button type="button" class="phil-card" data-item="8" data-title="Platform layanan serbaguna" data-desc="Merangkum konsep palugada, &quot;Apa lu mau, gue ada&quot;.">
+              <div class="phil-card-icon phil-heart-pill" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#093522" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </div>
+              <div class="phil-card-body">
+                <h3>Platform layanan serbaguna</h3>
+                <p>Merangkum konsep palugada, "Apa lu mau, gue ada".</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKSI AJAKAN AKHIR (BOTTOM CTA) -->
+    <section class="bottom-cta-section">
+      <div class="container">
+        <div class="bottom-cta-box">
+          <div class="bottom-cta-text">
+            <span class="section-eyebrow eyebrow-light">Jadilah Pengguna Perdana di Karawang</span>
+            <h2>Amankan Kuota <em class="serif-accent-light">Akses Awal</em> &amp; Gratis Biaya Layanan Mingguan</h2>
+            <p>
+              Mulai dari katering makan siang kantor di kawasan industri KIIC yang tiba tepat waktu pukul 11.15 WIB, bimbingan olah data skripsi bersama mentor terverifikasi di UNSIKA, hingga servis panggilan teknisi elektronik dan ART harian.
+            </p>
+          </div>
+          <div class="bottom-cta-action">
+            <a href="https://www.youtube.com/watch?v=QDia3e12czc" class="btn-giant-standout rickroll-trigger" data-source="bottom-banner" role="button">
+              <span class="btn-icon-swing" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+              </span>
+              <span class="btn-standout-text">BE NOTIFIED (Ambil Kuota Early Bird &amp; Gratis Biaya Layanan!)</span>
+              <span class="btn-arrow" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="ads-showcase" id="ads">
+      <div class="container">
+        <h2 class="section-title">Servia Ads</h2>
+        <p class="ads-subtitle">Showcase iklan Servia untuk proyek Technopreneur.</p>
+        <video class="ads-video" controls preload="metadata" playsinline poster="/logo_with_text.png">
+          <source src="/ads.mp4" type="video/mp4">
+          <source src="../ads.mp4" type="video/mp4">
+          Browser kamu tidak mendukung video.
+        </video>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER PUBLIK -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="servia-lockup-wrap footer-brand-lockup">
+          <img src="/logo_with_text.png" alt="Logo Servia" class="servia-lockup-img lockup-light" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo_with_text.png';}">
+          <img src="/assets/logo-with-text-dark.png" alt="Logo Servia" class="servia-lockup-img lockup-dark" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../assets/logo-with-text-dark.png';}">
+        </div>
+        <p class="footer-tagline">
+          Platform layanan serbaguna (Hyperlocal Two-Sided Service Marketplace) dengan konsep Palugada: "Apa lu mau, gue ada". Menghubungkan kebutuhan harian masyarakat Karawang dengan penyedia jasa lokal terverifikasi.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Area Layanan Perdana (Karawang)</h4>
+        <ul class="footer-list">
+          <li>Kawasan Industri KIIC &amp; Suryacipta</li>
+          <li>Kecamatan Telukjambe Timur &amp; Telukjambe Barat</li>
+          <li>Kawasan Mandiri Galuh Mas Karawang</li>
+          <li>Koridor Kampus UNSIKA &amp; UBP Karawang</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Standar Layanan &amp; Jaminan</h4>
+        <ul class="footer-list">
+          <li>Katering Kantor Terjadwal Rp125.000/pekan (SLHS)</li>
+          <li>Bimbingan Skripsi &amp; Olah Data Rp250.000/modul</li>
+          <li>Servis Elektronik Garansi 14 Hari &amp; ART Harian</li>
+          <li>Rekening Bersama (Smart Milestone Escrow)</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Akses &amp; Notifikasi Peluncuran</h4>
+        <p class="footer-small-note">Klik tombol di bawah untuk mengaktifkan notifikasi pembukaan batch perdana:</p>
+        <a href="https://www.youtube.com/watch?v=QDia3e12czc" class="btn-footer-notify rickroll-trigger" data-source="footer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span>Be Notified</span>
+        </a>
+        <div class="footer-links-row">
+          <button type="button" id="footer-poster-btn" class="footer-sublink-btn">Panduan Filosofi Logo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Servia Indonesia (servia.my.id). Seluruh hak cipta dilindungi.</p>
+      <div class="footer-bottom-right">
+        <p class="footer-privacy-note">Proteksi Privasi Anonim • Dual-Track KYC • Sertifikasi Higienitas SLHS</p>
+        <a href="/secret/" class="secret-footer-link">Secret Link</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL POSTER FILOSOFI ASLI -->
+  <div id="poster-modal" class="poster-modal" role="dialog" aria-modal="true" aria-labelledby="poster-modal-title" hidden>
+    <div class="poster-modal-backdrop" id="poster-modal-backdrop"></div>
+    <div class="poster-modal-dialog">
+      <div class="poster-modal-header">
+        <div class="poster-modal-title-wrap">
+          <div class="servia-symbol-wrap modal-mini-symbol">
+            <img src="/logo.png" alt="Simbol Servia" class="servia-symbol-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../logo.png';}">
+          </div>
+          <h3 id="poster-modal-title">Identitas Visual &amp; Makna Brand Servia</h3>
+        </div>
+        <button type="button" id="close-poster-modal-btn" class="poster-modal-close" aria-label="Tutup Modal Poster">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="poster-modal-body">
+        <img src="/reference.png" alt="Panduan Identitas dan Makna Logo Servia" class="poster-full-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='../reference.png';}">
+      </div>
+    </div>
+  </div>
+
+  <script src="/coming-soon/app.js?v=20261025c" onerror="var s=document.createElement('script');s.src='app.js?v=20261025c';document.body.appendChild(s);"></script>
+</body>
+</html>
